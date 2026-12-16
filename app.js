@@ -444,7 +444,7 @@ function renderNode(n) {
     <div class="sys">${sysDot(r.system)}${esc(r.name)} · ${kindLine(n)}</div><h2>${esc(n.title)}</h2><p class="lede">${esc(n.summary)}</p>
     <div class="body">${(n.body || '').split(/\n\s*\n/).filter(Boolean).map(p => `<p>${esc(p)}</p>`).join('')}</div>
     ${media}
-    ${n.url ? `<p><a href="${esc(n.url)}" target="_blank" rel="noopener">Open link</a></p>` : ''}
+    ${n.url ? `<p><a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.urlLabel || 'Open link')}</a></p>` : ''}
     ${(n.tags || []).length ? `<div class="tags">${n.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}
     ${links.length ? `<h3>Connected threads</h3><ul class="nodes">${links.map(nodeItem).join('')}</ul>` : ''}
     ${A.sample ? '<p class="sample">Sample content. Edit archive.js to fill the body with your own work.</p>' : ''}`;
