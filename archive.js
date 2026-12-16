@@ -1,0 +1,188 @@
+/*
+  THE HUMAN ARCHIVE — content file
+  ---------------------------------
+  This is the only file you need to edit to change what the body contains.
+
+  REGIONS are places on the body. Each has:
+    id       short ascii id, used in links like  #mind
+    name     what visitors see
+    system   which biological system it belongs to (see SYSTEMS)
+    line     one sentence that says what lives here
+    at       [x, y, z] position on the figure (feet at y=0, top of head ~1.8, +z is the front)
+    view     [x, y, z] direction the camera looks from when it flies here
+    dist     how close the camera gets
+
+  NODES are the things inside the body: research, projects, stories, photos, writing, ideas.
+    id       short ascii id, used in links like  #neuro-oncology
+    region   the region id it lives in
+    kind     research | project | venture | story | photo | writing | idea | milestone
+    year     free text, e.g. "2025" or "2023 to now"
+    title, summary   text
+    body     optional longer text (paragraphs separated by a blank line)
+    links    ids of other nodes this one connects to. Links are shown both ways.
+    tags     free words
+    media    optional list of { src: "photos/x.jpg", caption: "..." } (put files next to index.html)
+    url      optional external link
+
+  Everything below is SAMPLE content that sketches the shape of the archive.
+  Replace titles and summaries with your real work.
+*/
+window.ARCHIVE = {
+  owner: "Sawyer",
+  sample: true,
+
+  SYSTEMS: {
+    nervous:     { name: "Nervous system",     color: "#7fe7ff", about: "How I think: research, questions, obsessions" },
+    genome:      { name: "Genome",             color: "#ffc26b", about: "What I'm made of: genetics, biology, precision health" },
+    circulatory: { name: "Circulatory system", color: "#ff5f7a", about: "What drives me: people, values, causes" },
+    respiratory: { name: "Respiratory system", color: "#9bf0c8", about: "Rhythm and recovery: sport, music, play" },
+    digestive:   { name: "Digestive system",   color: "#ffa36b", about: "What I take in: books, ideas, food" },
+    skeletal:    { name: "Skeleton",           color: "#e9e4ff", about: "Foundations: education and formative moments" },
+    immune:      { name: "Immune system",      color: "#b6ff7a", about: "Resilience: setbacks and what they taught me" },
+    muscular:    { name: "Hands and muscle",   color: "#ffd9a8", about: "What I build and make" },
+    sensory:     { name: "Senses",             color: "#c9b8ff", about: "How I see and say things" },
+    marrow:      { name: "Marrow",             color: "#ff8fd0", about: "Stem cells: ideas that could become anything" }
+  },
+
+  REGIONS: [
+    { id: "mind",     name: "Mind",          system: "nervous",     at: [0, 1.69, 0],        view: [0.5, 0.25, 1],   dist: 0.8, line: "Neuroscience, neuro-oncology and the questions I can't stop asking." },
+    { id: "eyes",     name: "Eyes",          system: "sensory",     at: [0.035, 1.635, 0.095], view: [0.15, 0.05, 1],  dist: 0.5, line: "Photography, design and the way I notice things." },
+    { id: "voice",    name: "Voice",         system: "sensory",     at: [0, 1.5, 0.045],     view: [0.3, 0.1, 1],    dist: 0.55, line: "Essays, talks and the things I've said out loud." },
+    { id: "heart",    name: "Heart",         system: "circulatory", at: [0.035, 1.29, 0.055], view: [-0.3, 0.1, 1],  dist: 0.62, line: "The people, values and causes that keep everything moving." },
+    { id: "lungs",    name: "Lungs",         system: "respiratory", at: [-0.085, 1.31, 0.03], view: [-0.6, 0.15, 1], dist: 0.7, line: "Sport, music and the rhythms that let me recover." },
+    { id: "immune",   name: "Lymph",         system: "immune",      at: [0.165, 1.36, 0.0],  view: [1, 0.1, 0.6],   dist: 0.6, line: "Setbacks, failures and what they built in me." },
+    { id: "gut",      name: "Gut",           system: "digestive",   at: [0, 1.06, 0.07],     view: [0.2, 0.05, 1],   dist: 0.7, line: "Books, ideas and food: everything I've taken in." },
+    { id: "spine",    name: "Spine",         system: "skeletal",    at: [0, 1.2, -0.075],    view: [0.4, 0.1, -1],   dist: 0.85, line: "Education and the formative moments that hold the rest up." },
+    { id: "hands",    name: "Hands",         system: "muscular",    at: [-0.315, 0.75, 0.02], view: [-0.6, 0.1, 1],  dist: 0.55, line: "Lab work, code and things I've built." },
+    { id: "marrow",   name: "Marrow",        system: "marrow",      at: [0.105, 0.68, 0.03], view: [0.6, 0.1, 1],    dist: 1.05, line: "Stem-cell ideas: ventures that haven't decided what they'll become." },
+    { id: "feet",     name: "Feet",          system: "skeletal",    at: [-0.1, 0.05, 0.09],  view: [-0.4, 0.4, 1],   dist: 0.7, line: "Places I've been and where I'm heading next." },
+    { id: "genome",   name: "Genome",        system: "genome",      at: [0.62, 1.0, 0],      view: [0.6, 0.1, 1],    dist: 0.95, line: "Genetics, nutrigenomics and precision health." }
+  ],
+
+  NODES: [
+    // Mind
+    { id: "neuro-oncology", region: "mind", kind: "research", year: "2024 to now",
+      title: "Neuro-oncology research",
+      summary: "The research question, the lab, what you did and what you found. This is the anchor of the nervous system.",
+      body: "Use this space for the story of the work: why brain tumours, what the open question was, which methods you used and what you'd do next.\n\nAdd figures or a poster as media, and a link to a paper or preprint if there is one.",
+      links: ["tumour-biomarker", "precision-medicine", "first-lab", "oncology-venture"], tags: ["neuroscience", "oncology", "research"] },
+    { id: "how-brains-work", region: "mind", kind: "story", year: "",
+      title: "How I got hooked on the brain",
+      summary: "The moment neuroscience stopped being a subject and became an obsession.",
+      links: ["neuro-oncology", "reading-list"], tags: ["neuroscience", "origin"] },
+    { id: "open-questions", region: "mind", kind: "idea", year: "",
+      title: "Questions I'm still asking",
+      summary: "A running list of the problems you think about in the shower. Visitors can see how your mind moves.",
+      links: ["how-brains-work", "personal-genome"], tags: ["ideas"] },
+
+    // Genome
+    { id: "precision-medicine", region: "genome", kind: "research", year: "",
+      title: "Precision medicine",
+      summary: "Why treatment should fit the patient's biology, and the work you've done towards that.",
+      links: ["neuro-oncology", "nutrigenomics", "oncology-venture"], tags: ["genomics", "medicine"] },
+    { id: "nutrigenomics", region: "genome", kind: "project", year: "",
+      title: "Nutrigenomics project",
+      summary: "How genes shape the way bodies respond to food, and what you built or studied.",
+      links: ["precision-medicine", "food-experiments", "nutrition-venture"], tags: ["genetics", "nutrition"] },
+    { id: "personal-genome", region: "genome", kind: "story", year: "",
+      title: "Reading my own code",
+      summary: "An optional, personal entry: what you learned (or chose not to learn) from your own biology.",
+      links: ["nutrigenomics", "open-questions"], tags: ["genetics", "personal"] },
+
+    // Eyes
+    { id: "photo-series", region: "eyes", kind: "photo", year: "",
+      title: "Photography",
+      summary: "A series of photographs. Add images to media and they appear here as a gallery.",
+      links: ["places", "how-i-design"], tags: ["photography"] },
+    { id: "how-i-design", region: "eyes", kind: "story", year: "",
+      title: "How I design things",
+      summary: "Your taste, your references, and a few things you've made look good.",
+      links: ["software", "photo-series"], tags: ["design"] },
+
+    // Voice
+    { id: "essays", region: "voice", kind: "writing", year: "",
+      title: "Essays",
+      summary: "Longer pieces of writing. Each can be its own node, linked to the research it came from.",
+      links: ["open-questions", "reading-list"], tags: ["writing"] },
+    { id: "talk", region: "voice", kind: "writing", year: "",
+      title: "A talk I gave",
+      summary: "Slides, a recording or a transcript of something you presented.",
+      links: ["neuro-oncology", "essays"], tags: ["speaking"] },
+
+    // Heart
+    { id: "people", region: "heart", kind: "story", year: "",
+      title: "People who shaped me",
+      summary: "Mentors, family, friends. The circulatory system carries them everywhere else.",
+      links: ["first-lab", "setback"], tags: ["people"] },
+    { id: "causes", region: "heart", kind: "story", year: "",
+      title: "Causes I care about",
+      summary: "Volunteering, advocacy, communities. Why patients matter to the research.",
+      links: ["neuro-oncology", "people"], tags: ["values"] },
+
+    // Lungs
+    { id: "sport", region: "lungs", kind: "story", year: "",
+      title: "Sport and training",
+      summary: "What you play, how you train, what it taught you about discipline.",
+      links: ["setback", "places"], tags: ["sport"] },
+    { id: "music", region: "lungs", kind: "story", year: "",
+      title: "Music",
+      summary: "What you play or listen to, and when.",
+      links: ["sport"], tags: ["music"] },
+
+    // Immune
+    { id: "setback", region: "immune", kind: "story", year: "",
+      title: "Something that didn't work",
+      summary: "An honest failure and the antibodies it left behind. Visitors remember these.",
+      links: ["sport", "oncology-venture", "people"], tags: ["resilience"] },
+
+    // Gut
+    { id: "reading-list", region: "gut", kind: "writing", year: "",
+      title: "What I'm reading",
+      summary: "Books and papers that changed how you think, each linked to where it shows up in your work.",
+      links: ["how-brains-work", "essays"], tags: ["books"] },
+    { id: "food-experiments", region: "gut", kind: "project", year: "",
+      title: "Food experiments",
+      summary: "Cooking, diets or n-of-1 experiments that connect to the nutrigenomics work.",
+      links: ["nutrigenomics", "nutrition-venture"], tags: ["food", "nutrition"] },
+
+    // Spine
+    { id: "education", region: "spine", kind: "milestone", year: "",
+      title: "Education",
+      summary: "Schools, programmes and courses as vertebrae: one structure, read from the bottom up.",
+      links: ["first-lab", "how-brains-work"], tags: ["education"] },
+    { id: "first-lab", region: "spine", kind: "milestone", year: "",
+      title: "First time in a lab",
+      summary: "The formative experience that set the direction of everything else.",
+      links: ["neuro-oncology", "education", "people"], tags: ["formative"] },
+
+    // Hands
+    { id: "tumour-biomarker", region: "hands", kind: "project", year: "",
+      title: "Biotech project",
+      summary: "A hands-on biotechnology project, such as an assay, device or tool, connected to the research in the Mind.",
+      links: ["neuro-oncology", "oncology-venture", "software"], tags: ["biotech", "lab"] },
+    { id: "software", region: "hands", kind: "project", year: "",
+      title: "Things I've coded",
+      summary: "Software, models and tools. Link to the repositories.",
+      links: ["tumour-biomarker", "how-i-design"], tags: ["code"] },
+
+    // Marrow
+    { id: "oncology-venture", region: "marrow", kind: "venture", year: "",
+      title: "Venture idea: precision oncology",
+      summary: "The entrepreneurial idea that grew out of the research: the problem, the wedge, what you've tested.",
+      links: ["neuro-oncology", "precision-medicine", "tumour-biomarker", "next"], tags: ["venture", "oncology"] },
+    { id: "nutrition-venture", region: "marrow", kind: "venture", year: "",
+      title: "Venture idea: personalised nutrition",
+      summary: "A second stem cell: what a nutrigenomics company could look like.",
+      links: ["nutrigenomics", "food-experiments", "next"], tags: ["venture", "nutrition"] },
+
+    // Feet
+    { id: "places", region: "feet", kind: "photo", year: "",
+      title: "Places",
+      summary: "Where you've lived, studied, travelled and worked.",
+      links: ["photo-series", "sport"], tags: ["travel"] },
+    { id: "next", region: "feet", kind: "idea", year: "Next",
+      title: "Where I'm heading",
+      summary: "Ambitions and the next five years. The last step of most pathways through the body.",
+      links: ["oncology-venture", "nutrition-venture", "open-questions"], tags: ["ambition"] }
+  ]
+};
