@@ -23,6 +23,8 @@
     tags     free words
     media    optional list of { src: "photos/x.jpg", caption: "..." } (put files next to index.html)
     url      optional external link
+    embed    optional page of your own (an .html file next to index.html) that opens full screen inside the archive
+    embedLabel  button text for the embed
 
   Everything below is SAMPLE content that sketches the shape of the archive.
   Replace titles and summaries with your real work.
@@ -56,7 +58,7 @@ window.ARCHIVE = {
     { id: "hands",    name: "Hands",         system: "muscular",    at: [-0.315, 0.75, 0.02], view: [-0.6, 0.1, 1],  dist: 0.55, line: "Lab work, code and things I've built." },
     { id: "marrow",   name: "Marrow",        system: "marrow",      at: [0.105, 0.68, 0.03], view: [0.6, 0.1, 1],    dist: 1.05, line: "Stem-cell ideas: ventures that haven't decided what they'll become." },
     { id: "feet",     name: "Feet",          system: "skeletal",    at: [-0.1, 0.05, 0.09],  view: [-0.4, 0.4, 1],   dist: 0.7, line: "Places I've been and where I'm heading next." },
-    { id: "genome",   name: "Genome",        system: "genome",      at: [0.62, 1.0, 0],      view: [0.6, 0.1, 1],    dist: 0.95, line: "Genetics, nutrigenomics and precision health." }
+    { id: "genome",   name: "Genome",        system: "genome",      at: [0.62, 1.0, 0],      view: [-0.25, 0.1, 1],   dist: 2.1, line: "Genetics, nutrigenomics and precision health." }
   ],
 
   NODES: [
@@ -80,10 +82,13 @@ window.ARCHIVE = {
       title: "Precision medicine",
       summary: "Why treatment should fit the patient's biology, and the work you've done towards that.",
       links: ["neuro-oncology", "nutrigenomics", "oncology-venture"], tags: ["genomics", "medicine"] },
-    { id: "nutrigenomics", region: "genome", kind: "project", year: "",
-      title: "Nutrigenomics project",
-      summary: "How genes shape the way bodies respond to food, and what you built or studied.",
-      links: ["precision-medicine", "food-experiments", "nutrition-venture"], tags: ["genetics", "nutrition"] },
+    { id: "nutrigenomics", region: "genome", kind: "research", year: "",
+      title: "Nutrigenomics and athletic performance",
+      summary: "Can nutrigenomics optimise athletic performance through personalised nutrition? A literature review for Current Issues in Food and Nutrition, built as an interactive journey down the digestive tract.",
+      body: "Hypothesis: athletes who follow nutrition tailored to their genetic profiles will show better endurance, strength and performance than athletes on generic recommendations.\n\nThree studies carry the argument. CYP1A2 and HTR2A genotypes shape how much caffeine helps a 10 km cycling time trial, with the strongest benefit in fast metabolisers who also carry HTR2A CC. The MCT1 A1470T polymorphism changes lactate and potassium responses to caffeine during resistance exercise. HFE risk genotypes, linked to iron regulation, were associated with faster 10 km times and higher VO2peak in male athletes.\n\nConclusion: genetic variation strongly influences ergogenic responses, recovery and nutrient availability, so personalised strategies can beat one-size-fits-all guidelines, with real practical and ethical questions still to answer.",
+      embed: "works/nutrigenomics-athletic-performance.html",
+      embedLabel: "Open the interactive presentation",
+      links: ["precision-medicine", "food-experiments", "nutrition-venture", "sport"], tags: ["nutrigenomics", "sports nutrition", "CYP1A2", "HTR2A", "MCT1", "HFE", "caffeine"] },
     { id: "personal-genome", region: "genome", kind: "story", year: "",
       title: "Reading my own code",
       summary: "An optional, personal entry: what you learned (or chose not to learn) from your own biology.",

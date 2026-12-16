@@ -437,11 +437,13 @@ function renderRegion(r) {
 function renderNode(n) {
   const r = REG[n.region];
   const links = [...(LINKS[n.id] || [])].map(id => NODE[id]);
-  const media = (n.media || []).length
+  const media = n.embed
+    ? `<button class="embed" data-embed="${esc(n.embed)}" data-title="${esc(n.title)}"><b>${esc(n.embedLabel || 'Open')}</b><small>Opens full screen. Close it to come back to the body.</small></button>`
+    : (n.media || []).length
     ? `<div class="media">${n.media.map(m => `<figure><img src="${esc(m.src)}" alt="${esc(m.caption)}" loading="lazy"><figcaption>${esc(m.caption)}</figcaption></figure>`).join('')}</div>`
     : `<div class="media"><div class="ph">Photo, figure or document</div><div class="ph">Add media in archive.js</div></div>`;
   pbody.innerHTML = `<button class="back" data-region="${esc(r.id)}">Back to ${esc(r.name)}</button>
-    <div class="sys">${sysDot(r.system)}${esc(r.name)} · ${kindLine(n)}</div><h2>${esc(n.title)}</h2><p class="lede">${esc(n.summary)}</p>
+    <div class="sys">${sysDot(r.system)}${esc(r.name)} · ${kindLine(n)}</div><h2 class="${n.title.length > 22 ? 'long' : ''}">${esc(n.title)}</h2><p class="lede">${esc(n.summary)}</p>
     <div class="body">${(n.body || '').split(/\n\s*\n/).filter(Boolean).map(p => `<p>${esc(p)}</p>`).join('')}</div>
     ${media}
     ${n.url ? `<p><a href="${esc(n.url)}" target="_blank" rel="noopener">Open link</a></p>` : ''}
@@ -451,11 +453,16 @@ function renderNode(n) {
 }
 pbody.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.node) nav(b.dataset.node); else if (b.dataset.region) nav(b.dataset.region);
+  if (b.dataset.embed) openViewer(b.dataset.embed, b.dataset.title);
+  else if (b.dataset.node) nav(b.dataset.node); else if (b.dataset.region) nav(b.dataset.region);
 });
 $('#close').onclick = () => nav('');
+const viewer = $('#viewer');
+function openViewer(src, title) { const f = viewer.querySelector('iframe'); f.title = title || 'Document'; f.src = src; viewer.classList.add('open'); $('#viewerClose').focus(); }
+function closeViewer() { viewer.classList.remove('open'); viewer.querySelector('iframe').src = 'about:blank'; }
+$('#viewerClose').onclick = closeViewer;
 $('#resetBtn').onclick = () => { focusSys = null; for (const x of $('#systems').children) x.classList.toggle('on', !x.dataset.s); nav(''); };
-addEventListener('keydown', e => { if (e.key === 'Escape') { if ($('#index').classList.contains('open')) $('#index').classList.remove('open'); else nav(''); } });
+addEventListener('keydown', e => { if (e.key === 'Escape') { if (viewer.classList.contains('open')) closeViewer(); else if ($('#index').classList.contains('open')) $('#index').classList.remove('open'); else nav(''); } });
 
 // index
 $('#indexGrid').innerHTML = A.REGIONS.map(r => `<div><h4 style="color:${esc(SYS[r.system]?.color)}">${sysDot(r.system)}<button data-region="${esc(r.id)}" style="font-weight:600">${esc(r.name)}</button></h4><ul>${A.NODES.filter(n => n.region === r.id).map(n => `<li><button data-node="${esc(n.id)}">${esc(n.title)}</button></li>`).join('')}</ul></div>`).join('');

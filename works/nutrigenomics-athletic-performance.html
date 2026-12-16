@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en" class="intro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nutrigenomics and athletic performance</title>
+<meta name="claude:search" content="A black, interactive scroll-through website of a presentation on nutrigenomics and athletic performance. The reader travels down a digestive tract, from mouth to colon, along one giant spinning DNA double helix framed by animated gut walls; each line of text fades in as you scroll and the helix lights up. Sections cover the introduction, objectives, methodology, three gene-diet studies (caffeine with CYP1A2 and HTR2A, MCT1 and lactate, HFE and endurance), discussion, implications and references, with genotype pickers and charts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--eo:cubic-bezier(.23,1,.32,1);--eio:cubic-bezier(.77,0,.175,1);color-scheme:dark;--bg:#000;--deep:#000;--flesh:#c4404f;--pink:#f59ca3;--ink:#fde9e7;--mute:#e7b8b8;--dna:#8fd3ff;--dna2:#b9a2ff;--acc:#ffd166}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
+#gut{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+nav{position:sticky;top:0;z-index:5;background:rgba(0,0,0,.82);backdrop-filter:blur(8px);border-bottom:1px solid #5b1626}
+nav .scroll{display:flex;gap:4px;padding:8px 12px;max-width:1240px;margin:auto;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;color:var(--mute);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:99px;min-height:40px;display:flex;align-items:center}
+nav a.on{background:#5b1626;color:var(--ink)}
+nav a,.toc a,.genes button,.seg button,.tog button,.swallow{transition:transform 160ms var(--eo),background-color 200ms ease,color 200ms ease,border-color 200ms ease}
+nav a:active,.toc a:active,.genes button:active,.seg button:active,.tog button:active,.swallow:active{transform:scale(.97)}
+nav a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#track{height:4px;background:#3d0a17;position:relative}
+#bw{position:absolute;inset:0;will-change:transform}#bolus{position:absolute;top:-4px;left:0;width:12px;height:12px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px var(--acc);transform:translateX(-50%)}
+#fill{height:100%;transform-origin:left;transform:scaleX(0);will-change:transform;background:linear-gradient(90deg,var(--pink),var(--acc))}
+main{position:relative;z-index:1}
+section{min-height:90vh;padding:96px 40px 72px;max-width:820px;margin:auto}
+@media(min-width:1100px){section{max-width:1160px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:start}section.R{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}section.R .hx{order:-1}.hx{align-self:stretch}}
+@media(max-width:1099px){section:not(#mouth) .hx{display:none}}
+#esophagus .hx{display:none}@media(min-width:1100px){#esophagus{display:block;max-width:840px}}@media(max-width:600px){#esophagus{padding-inline:38px}}
+.organ{font-size:14px;color:var(--pink);font-weight:600;margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.organ::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--pink);box-shadow:0 0 10px var(--pink)}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0 0 20px;letter-spacing:.01em}
+h2{font-size:clamp(34px,6vw,52px)}
+h3{font-size:22px;margin:36px 0 10px;line-height:1.2}
+p{margin:0 0 14px}
+ul{padding-left:20px;margin:0 0 14px}li{margin:4px 0}
+.lumen{background:rgba(0,0,0,.84);position:relative;border-radius:28px;padding:28px;backdrop-filter:blur(3px)}
+.lead{font-size:clamp(19px,2.6vw,23px);line-height:1.45}
+cite{color:var(--mute);font-style:normal;font-size:15px}
+blockquote{margin:22px 0;padding:18px 22px;border-left:4px solid var(--dna);background:rgba(143,211,255,.08);border-radius:0 16px 16px 0;font-size:19px}
+blockquote footer{font-size:14px;color:var(--mute);margin-top:8px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0}
+.pair>div{padding:18px;border-radius:20px;background:rgba(196,64,79,.18)}
+.pair b{display:block;font-size:14px;color:var(--pink);margin-bottom:4px}
+.big{font-size:20px;font-weight:600}
+/* hero */
+#mouth{min-height:100vh;max-width:1160px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;align-items:center;padding-top:40px}
+#mouth h1{font-size:clamp(48px,9vw,112px);margin:0}
+#mouth h1 span{display:block;font-size:.42em;color:var(--pink);margin:6px 0}
+.by{font-weight:600;color:var(--mute);margin-top:18px}
+.course{display:inline-block;border:1px solid var(--pink);padding:6px 14px;border-radius:99px;color:var(--pink);font-size:15px;margin-top:10px}
+#heroHx{height:min(80vh,680px)}
+.genes{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.genes button,.seg button,.tog button{font:inherit;font-size:15px;color:var(--ink);background:#4a0f1d;border:1px solid #7a2236;border-radius:99px;padding:10px 16px;min-height:44px;cursor:pointer}
+.genes button.hot{background:var(--dna);color:#0b1d33;border-color:var(--dna)}
+.hint{font-size:14px;color:var(--mute);margin-top:12px}
+.swallow{margin-top:30px;display:inline-flex;align-items:center;gap:10px;color:var(--acc);text-decoration:none;font-weight:600}
+.swallow i{width:14px;height:14px;border-radius:50%;background:var(--acc);animation:drop 1.6s infinite}
+@keyframes drop{0%,100%{transform:translateY(-4px)}50%{transform:translateY(6px)}}
+.swallow i{animation-timing-function:var(--eio)}
+/* toc */
+.toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
+.toc a{color:var(--ink);text-decoration:none;padding:14px 16px;border-radius:16px;background:#4a0f1d;display:flex;gap:10px;align-items:center;font-weight:500}
+@media(hover:hover) and (pointer:fine){nav a:hover{background:#5b1626;color:var(--ink)}.toc a:hover{background:#6b1a2c}.genes button:hover{background:var(--dna);color:#0b1d33;border-color:var(--dna)}.seg button:hover,.tog button:hover{border-color:var(--dna)}}
+.toc small{color:var(--pink);font-weight:700}
+/* methodology bars */
+.bars{margin-top:16px}
+.row{margin:14px 0}
+.row .k{font-size:15px;margin-bottom:4px}
+.bar{display:flex;align-items:center;gap:8px;margin:3px 0;font-size:14px}
+.bar span{height:14px;border-radius:7px;flex:none;min-width:3px}
+.bar .s{background:var(--dna)}.bar .u{background:var(--pink)}
+.key{display:flex;gap:18px;font-size:14px;color:var(--mute);flex-wrap:wrap}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 4px}
+.meta span{background:#4a0f1d;padding:8px 14px;border-radius:99px;font-size:15px}
+/* study */
+.study h2{font-size:clamp(28px,4.4vw,40px)}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:#0b1d33;background:var(--dna);padding:3px 10px;border-radius:99px;margin-bottom:12px}
+.lab{margin:22px 0;padding:22px;border-radius:24px;background:linear-gradient(160deg,rgba(143,211,255,.12),rgba(185,162,255,.08));border:1px solid rgba(143,211,255,.35)}
+.lab h4{margin:0 0 12px;font-size:18px}
+.seg,.tog{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px;align-items:center}
+.seg>b,.tog>b{width:100%;font-size:14px;color:var(--mute);font-weight:500}
+.seg button[aria-pressed=true],.tog button[aria-pressed=true]{background:var(--dna);color:#0b1d33;border-color:var(--dna);font-weight:600}
+.out{display:grid;gap:10px}
+.out div{padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.05);transition:background-color 200ms ease,color 200ms ease}
+.out .win{background:var(--acc);color:#2a0610;font-weight:600}
+.lvl{display:grid;grid-template-columns:8em minmax(0,1fr);gap:10px;align-items:center;margin:8px 0}
+.lvl .t{height:16px;background:#3d0a17;border-radius:8px;overflow:hidden}
+.lvl .t i{display:block;height:100%;background:var(--pink);border-radius:8px;transform-origin:left;transform:scaleX(0);transition:transform 280ms var(--eo)}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.chart{display:grid;gap:12px;margin-top:6px}
+.cbar{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px;align-items:center}
+.cbar .t{height:34px;background:#3d0a17;border-radius:10px;position:relative}
+.cbar .t i{display:block;height:100%;border-radius:10px;transform-origin:left;transform:scaleX(0);transition:transform 280ms var(--eo),background-color 200ms ease}
+.cbar .t b{position:absolute;top:50%;left:10px;transform:translateY(-50%);font-weight:700;color:#0b1d33}
+.rv{opacity:0;transform:translateY(10px);filter:blur(3px);transition:opacity 420ms var(--eo),transform 420ms var(--eo),filter 420ms var(--eo)}.rv.in{filter:none}.rv.in{opacity:1;transform:none}
+.limits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.limits>div{padding:18px;border-radius:20px;background:rgba(255,255,255,.05)}
+.limits h3{margin-top:0}
+/* colon */
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.three div{padding:22px 18px;border-radius:24px;background:#4a0f1d;font-weight:600;font-size:18px;text-align:center}
+.three svg{display:block;margin:0 auto 10px}
+.concl{font-size:clamp(22px,3.4vw,30px);line-height:1.35;font-weight:500}
+.impl{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.impl span{padding:14px 20px;border-radius:99px;background:var(--dna2);color:#1a0b3d;font-weight:600}
+.impl span:nth-child(even){background:var(--dna);color:#0b1d33}
+.thanks{font-family:Anton,Impact,sans-serif;font-size:clamp(56px,12vw,120px);line-height:1;margin:0 0 30px;color:var(--acc)}
+.refs li{margin:14px 0;font-size:15px;color:var(--mute)}
+.refs a{color:var(--dna);overflow-wrap:anywhere}
+footer.end{text-align:center;padding:30px 20px 60px;color:var(--mute);font-size:14px;position:relative;z-index:1}
+@media(max-width:1099px){#mouth{grid-template-columns:1fr;padding-top:24px}#heroHx{height:44vh;order:-1}#mouth>div:first-child{background:rgba(0,0,0,.84);border-radius:28px;padding:22px}}
+@media(max-width:600px){section{padding:72px 26px 56px}.lumen{padding:20px}.pair,.limits,.toc{grid-template-columns:1fr}.three{grid-template-columns:1fr}.lvl,.cbar{grid-template-columns:6.5em minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.swallow i{animation:none}.rv{transform:none;filter:none}nav a:active,.toc a:active,.genes button:active,.seg button:active,.tog button:active,.swallow:active{transform:none}.lvl .t i,.cbar .t i{transition:none}}
+.term{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline dotted var(--dna) 2px;text-underline-offset:4px;transition:color 150ms ease}
+.term[aria-expanded=true]{color:var(--dna)}
+@media(hover:hover) and (pointer:fine){.term:hover{color:var(--dna)}.lumen .in:is(p,li,.lead):hover{background:rgba(143,211,255,.06);box-shadow:-10px 0 0 rgba(143,211,255,.06),10px 0 0 rgba(143,211,255,.06)}}
+.lumen :is(p,li){border-radius:6px;transition:opacity 420ms var(--eo),transform 420ms var(--eo),filter 420ms var(--eo),background-color 150ms ease}
+#pop{position:absolute;z-index:20;max-width:300px;padding:14px 16px;border-radius:14px;background:#0d1a26;border:1px solid var(--dna);color:var(--ink);font-size:15px;line-height:1.45;box-shadow:0 12px 40px rgba(0,0,0,.6);opacity:0;transform:scale(.96);pointer-events:none;transition:opacity 100ms ease,transform 100ms var(--eo)}
+#pop.on{opacity:1;transform:none;pointer-events:auto;transition:opacity 160ms var(--eo),transform 160ms var(--eo)}
+#pop b{display:block;color:var(--dna);margin-bottom:4px}
+.quiz{margin:22px 0;padding:20px 22px;border-radius:22px;background:rgba(255,209,102,.07);border:1px solid rgba(255,209,102,.4)}
+.quiz h4{margin:0 0 4px;font-size:14px;color:var(--acc)}.quiz p{font-weight:600;font-size:18px;margin:0 0 12px}
+.quiz .opts{display:flex;flex-wrap:wrap;gap:8px}
+.quiz button{font:inherit;font-size:15px;color:var(--ink);background:#1a1a1a;border:1px solid #444;border-radius:99px;padding:10px 16px;min-height:44px;cursor:pointer;transition:transform 160ms var(--eo),background-color 200ms ease,border-color 200ms ease,color 200ms ease}
+.quiz button:active{transform:scale(.97)}
+.quiz button.ok{background:var(--acc);color:#2a0610;border-color:var(--acc);font-weight:700}
+.quiz button.no{border-color:#f59ca3;color:#f59ca3}
+.quiz .why{margin:12px 0 0;font-size:15px;font-weight:400;min-height:1.4em}
+@media(prefers-reduced-motion:reduce){#pop,#pop.on{transform:none}.quiz button:active{transform:none}}
+.row .bar span{transform:scaleX(0);transform-origin:left;transition:transform 200ms var(--eo)}.row.go .bar span{transform:none;transition-duration:1500ms}.row.go .bar+.bar span{transition-delay:180ms}.num{font-style:normal;font-variant-numeric:tabular-nums}
+.lvl:not(.go) .t i,.chart:not(.go) .t i{transform:scaleX(0)!important;transition-duration:200ms!important}.filling .t i{transition-duration:1500ms!important}.chart .cbar+.cbar .t i{transition-delay:150ms}
+#intro{position:fixed;inset:0;z-index:50;background:#000;display:grid;place-items:center;overflow:hidden}
+#intro .st{position:absolute;inset:0;display:grid;place-items:center;opacity:0;pointer-events:none}
+#intro svg{height:min(56vh,100vw);margin-bottom:16vh;width:auto;overflow:visible}
+#intro .cap{position:absolute;left:0;right:0;bottom:9vh;text-align:center;font-family:Anton,Impact,sans-serif;font-size:clamp(40px,8vw,72px);line-height:1;color:var(--ink)}
+#intro .cap small{display:block;font:500 16px Outfit,sans-serif;color:var(--mute);margin-top:10px}
+#intro .ttl{position:absolute;z-index:1;top:7vh;left:24px;right:24px;margin:0;text-align:center;font-size:clamp(30px,5.4vw,60px);line-height:1.02;color:var(--ink);text-shadow:0 4px 30px #000;pointer-events:none}#intro .ttl span{color:var(--pink)}#intro .ttl small{display:block;font:600 15px Outfit,sans-serif;color:var(--mute);margin-top:10px}@media(max-width:600px){#intro .ttl{top:72px}}
+#skip{position:absolute;z-index:2;right:16px;top:12px;font:inherit;font-size:15px;color:var(--ink);background:#1a1a1a;border:1px solid #444;border-radius:99px;padding:10px 18px;min-height:44px;cursor:pointer;transition:transform 160ms var(--eo)}#skip:active{transform:scale(.97)}
+html.intro{overflow:hidden}
+@media(prefers-reduced-motion:reduce){.row .bar span{transition:none}}
+.four{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:900px){.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.dc{font:inherit;color:var(--ink);cursor:pointer;border:1px solid transparent;transition:transform 160ms var(--eo),background-color 200ms ease,border-color 200ms ease}
+.three .dc{padding:22px 16px;border-radius:24px;background:#4a0f1d;font-weight:600;font-size:17px;text-align:center}
+.impl .dc{padding:14px 20px;border-radius:99px;background:var(--dna2);color:#1a0b3d;font-weight:600;min-height:44px}.impl .dc:nth-child(even){background:var(--dna);color:#0b1d33}
+.dc:active{transform:scale(.97)}.dc[aria-expanded=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.deep{margin-top:14px;padding:20px 22px;border-radius:20px;background:rgba(255,255,255,.05);border:1px solid #333;min-height:84px}
+.deep h4{margin:0 0 8px;font-size:18px;color:var(--acc)}.deep ul{margin:0}.deep li{margin:6px 0}.deep .dh{color:var(--mute);margin:0}
+.refs .xref{list-style:none;margin-top:26px;color:var(--ink);font-weight:600}
+@media(prefers-reduced-motion:reduce){.dc:active{transform:none}}
+.refbox{margin-top:8px;border-top:1px solid #333;padding-top:6px}
+.refbox summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600;font-size:16px;color:var(--mute);border-radius:8px;transition:color 150ms ease}
+.refbox summary::-webkit-details-marker{display:none}
+.refbox summary::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform 200ms var(--eo);margin-left:2px}
+.refbox[open] summary::after{transform:rotate(-135deg) translateY(-2px)}
+.refbox summary span{font-weight:400;font-size:14px}
+@media(hover:hover) and (pointer:fine){.refbox summary:hover{color:var(--ink)}}
+.refbox[open] .refs{animation:refin 220ms var(--eo)}@keyframes refin{from{opacity:0;transform:translateY(-4px)}}
+.refs li{font-size:13px!important;margin:8px 0!important;line-height:1.45}
+@media(prefers-reduced-motion:reduce){.refbox[open] .refs{animation:none}}
+#replay{display:block;margin-top:14px;font:inherit;font-size:14px;color:var(--mute);background:none;border:1px solid #444;border-radius:99px;padding:10px 16px;min-height:44px;cursor:pointer;transition:transform 160ms var(--eo),color 150ms ease,border-color 150ms ease}#replay:active{transform:scale(.97)}@media(hover:hover) and (pointer:fine){#replay:hover{color:var(--ink);border-color:var(--pink)}}
+</style>
+</head>
+<body>
+<canvas id="gut" aria-hidden="true"></canvas>
+<div id="intro" aria-label="Opening animation"><h2 class="ttl">Nutrigenomics <span>and</span> Athletic Performance<small>By Sawyer Stern</small></h2><button id="skip" type="button">Skip</button>
+<div class="st" data-f="50% 47%"><svg viewBox="0 0 400 500"><path d="M188 104 L186 122 L150 132 L126 142 L116 160 L104 270 L100 292 L110 296 L118 276 L130 186 L136 186 L134 290 L130 330 L126 460 L132 476 L150 476 L154 460 L166 330 L194 300 L200 302 L206 300 L234 330 L246 460 L250 476 L268 476 L274 460 L270 330 L266 290 L264 186 L270 186 L282 276 L290 296 L300 292 L296 270 L284 160 L274 142 L250 132 L214 122 L212 104 Z" fill="#160a0d" stroke="#f59ca3" stroke-width="3" stroke-linejoin="round"/><circle cx="200" cy="70" r="34" fill="#160a0d" stroke="#f59ca3" stroke-width="3"/>
+<path d="M186 120 C186 150 214 150 214 180" stroke="#c4404f" stroke-width="6" fill="none"/><path d="M200 176 c30 -14 42 10 30 26 c-12 16 -44 10 -48 -6 z" fill="#c4404f" stroke="#ffb3ba" stroke-width="2"/>
+<path d="M176 226 h48 a8 8 0 0 1 0 16 h-48 a8 8 0 0 0 0 16 h48 a8 8 0 0 1 0 16 h-48" stroke="#e4606d" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="200" cy="234" r="58" fill="none" stroke="#ffd166" stroke-width="2" stroke-dasharray="4 6" opacity=".8"/></svg><p class="cap">The body<small>Where nutrition meets performance</small></p></div>
+<div class="st" data-f="50% 45%"><svg viewBox="0 0 400 400"><path d="M20 80 H300 a50 50 0 0 1 0 100 H100 a50 50 0 0 0 0 100 H380" stroke="#7a1a2c" stroke-width="70" fill="none"/><path d="M20 80 H300 a50 50 0 0 1 0 100 H100 a50 50 0 0 0 0 100 H380" stroke="#c4404f" stroke-width="40" fill="none"/><circle cx="310" cy="154" r="3" fill="#ffb3ba" opacity=".7"/><circle cx="179" cy="258" r="3" fill="#ffb3ba" opacity=".7"/><circle cx="290" cy="104" r="3" fill="#ffb3ba" opacity=".7"/><circle cx="246" cy="258" r="3" fill="#ffb3ba" opacity=".7"/><circle cx="250" cy="200" r="3" fill="#ffb3ba" opacity=".7"/><circle cx="149" cy="158" r="3" fill="#ffb3ba" opacity=".7"/><circle cx="52" cy="54" r="3" fill="#ffb3ba" opacity=".7"/><circle cx="266" cy="302" r="3" fill="#ffb3ba" opacity=".7"/><circle cx="295" cy="261" r="3" fill="#ffb3ba" opacity=".7"/><circle cx="205" cy="101" r="3" fill="#ffb3ba" opacity=".7"/><circle cx="64" cy="201" r="3" fill="#ffb3ba" opacity=".7"/><circle cx="355" cy="305" r="3" fill="#ffb3ba" opacity=".7"/><circle cx="171" cy="103" r="3" fill="#ffb3ba" opacity=".7"/><circle cx="253" cy="303" r="3" fill="#ffb3ba" opacity=".7"/><circle cx="354" cy="257" r="3" fill="#ffb3ba" opacity=".7"/><circle cx="195" cy="54" r="3" fill="#ffb3ba" opacity=".7"/><circle cx="147" cy="157" r="3" fill="#ffb3ba" opacity=".7"/><circle cx="92" cy="156" r="3" fill="#ffb3ba" opacity=".7"/><circle cx="178" cy="198" r="3" fill="#ffb3ba" opacity=".7"/><circle cx="51" cy="155" r="3" fill="#ffb3ba" opacity=".7"/><circle cx="176" cy="303" r="3" fill="#ffb3ba" opacity=".7"/><circle cx="39" cy="158" r="3" fill="#ffb3ba" opacity=".7"/><circle cx="194" cy="104" r="3" fill="#ffb3ba" opacity=".7"/><circle cx="347" cy="299" r="3" fill="#ffb3ba" opacity=".7"/><circle cx="180" cy="257" r="3" fill="#ffb3ba" opacity=".7"/><circle cx="257" cy="156" r="3" fill="#ffb3ba" opacity=".7"/><circle cx="158" cy="200" r="3" fill="#ffb3ba" opacity=".7"/><circle cx="199" cy="254" r="3" fill="#ffb3ba" opacity=".7"/><circle cx="216" cy="61" r="3" fill="#ffb3ba" opacity=".7"/><circle cx="116" cy="159" r="3" fill="#ffb3ba" opacity=".7"/><circle cx="178" cy="255" r="3" fill="#ffb3ba" opacity=".7"/><circle cx="254" cy="104" r="3" fill="#ffb3ba" opacity=".7"/><circle cx="136" cy="54" r="3" fill="#ffb3ba" opacity=".7"/><circle cx="61" cy="56" r="3" fill="#ffb3ba" opacity=".7"/><circle cx="334" cy="300" r="3" fill="#ffb3ba" opacity=".7"/><circle cx="340" cy="62" r="3" fill="#ffb3ba" opacity=".7"/><circle cx="281" cy="257" r="3" fill="#ffb3ba" opacity=".7"/><circle cx="194" cy="55" r="3" fill="#ffb3ba" opacity=".7"/><circle cx="300" cy="160" r="3" fill="#ffb3ba" opacity=".7"/><circle cx="363" cy="105" r="3" fill="#ffb3ba" opacity=".7"/><circle cx="133" cy="105" r="3" fill="#ffb3ba" opacity=".7"/><circle cx="240" cy="198" r="3" fill="#ffb3ba" opacity=".7"/><circle cx="142" cy="205" r="3" fill="#ffb3ba" opacity=".7"/><circle cx="157" cy="304" r="3" fill="#ffb3ba" opacity=".7"/><circle cx="140" cy="201" r="3" fill="#ffb3ba" opacity=".7"/><circle cx="46" cy="58" r="3" fill="#ffb3ba" opacity=".7"/><circle cx="159" cy="106" r="3" fill="#ffb3ba" opacity=".7"/><circle cx="136" cy="104" r="3" fill="#ffb3ba" opacity=".7"/><circle cx="163" cy="103" r="3" fill="#ffb3ba" opacity=".7"/><circle cx="56" cy="155" r="3" fill="#ffb3ba" opacity=".7"/><circle cx="321" cy="198" r="3" fill="#ffb3ba" opacity=".7"/><circle cx="283" cy="199" r="3" fill="#ffb3ba" opacity=".7"/><circle cx="250" cy="100" r="3" fill="#ffb3ba" opacity=".7"/><circle cx="202" cy="161" r="3" fill="#ffb3ba" opacity=".7"/><circle cx="358" cy="160" r="3" fill="#ffb3ba" opacity=".7"/><circle cx="300" cy="102" r="3" fill="#ffb3ba" opacity=".7"/><circle cx="203" cy="205" r="3" fill="#ffb3ba" opacity=".7"/><circle cx="68" cy="157" r="3" fill="#ffb3ba" opacity=".7"/><circle cx="52" cy="200" r="3" fill="#ffb3ba" opacity=".7"/><circle cx="167" cy="298" r="3" fill="#ffb3ba" opacity=".7"/><circle cx="200" cy="180" r="16" fill="#b9a2ff" stroke="#fff" stroke-width="2"/><circle cx="200" cy="180" r="6" fill="#1a0b3d"/><circle cx="200" cy="180" r="28" fill="none" stroke="#ffd166" stroke-width="2" stroke-dasharray="4 6"/></svg><p class="cap">The gut<small>Absorbing nutrients, cell by cell</small></p></div>
+<div class="st" data-f="50% 50%"><svg viewBox="0 0 400 400"><circle cx="200" cy="200" r="168" fill="#0d0716" stroke="#b9a2ff" stroke-width="3"/><g transform="translate(283 200) rotate(19)" stroke="#8fd3ff" stroke-width="7" stroke-linecap="round" opacity=".8"><path d="M-10 -19.168465940885447 Q0 0 -10 19.168465940885447M10 -19.168465940885447 Q0 0 10 19.168465940885447"/></g><g transform="translate(266 242) rotate(12)" stroke="#b9a2ff" stroke-width="7" stroke-linecap="round" opacity=".8"><path d="M-10 -19.212728115880598 Q0 0 -10 19.212728115880598M10 -19.212728115880598 Q0 0 10 19.212728115880598"/></g><g transform="translate(250 310) rotate(144)" stroke="#f59ca3" stroke-width="7" stroke-linecap="round" opacity=".8"><path d="M-11 -22.12130082004351 Q0 0 -11 22.12130082004351M11 -22.12130082004351 Q0 0 11 22.12130082004351"/></g><g transform="translate(188 281) rotate(97)" stroke="#ffd166" stroke-width="7" stroke-linecap="round" opacity=".8"><path d="M-9 -18.213461147531604 Q0 0 -9 18.213461147531604M9 -18.213461147531604 Q0 0 9 18.213461147531604"/></g><g transform="translate(148 260) rotate(19)" stroke="#8fd3ff" stroke-width="7" stroke-linecap="round" opacity=".8"><path d="M-9 -17.715203460631333 Q0 0 -9 17.715203460631333M9 -17.715203460631333 Q0 0 9 17.715203460631333"/></g><g transform="translate(84 234) rotate(149)" stroke="#b9a2ff" stroke-width="7" stroke-linecap="round" opacity=".8"><path d="M-11 -22.453218773618588 Q0 0 -11 22.453218773618588M11 -22.453218773618588 Q0 0 11 22.453218773618588"/></g><g transform="translate(91 168) rotate(35)" stroke="#f59ca3" stroke-width="7" stroke-linecap="round" opacity=".8"><path d="M-9 -18.478799658396284 Q0 0 -9 18.478799658396284M9 -18.478799658396284 Q0 0 9 18.478799658396284"/></g><g transform="translate(132 121) rotate(132)" stroke="#ffd166" stroke-width="7" stroke-linecap="round" opacity=".8"><path d="M-11 -22.83718686393078 Q0 0 -11 22.83718686393078M11 -22.83718686393078 Q0 0 11 22.83718686393078"/></g><g transform="translate(183 83) rotate(16)" stroke="#8fd3ff" stroke-width="7" stroke-linecap="round" opacity=".8"><path d="M-10 -20.84681506975904 Q0 0 -10 20.84681506975904M10 -20.84681506975904 Q0 0 10 20.84681506975904"/></g><g transform="translate(244 103) rotate(91)" stroke="#b9a2ff" stroke-width="7" stroke-linecap="round" opacity=".8"><path d="M-9 -17.422321393926275 Q0 0 -9 17.422321393926275M9 -17.422321393926275 Q0 0 9 17.422321393926275"/></g><g transform="translate(281 148) rotate(16)" stroke="#f59ca3" stroke-width="7" stroke-linecap="round" opacity=".8"><path d="M-12 -23.476706911199265 Q0 0 -12 23.476706911199265M12 -23.476706911199265 Q0 0 12 23.476706911199265"/></g><g transform="translate(200 200)" stroke="#ffd166" stroke-width="12" stroke-linecap="round"><path d="M-14 -34 Q0 0 -14 34M14 -34 Q0 0 14 34"/></g></svg><p class="cap">The genome<small>Every instruction the body carries</small></p></div>
+<div class="st" data-f="50% 50%"><svg viewBox="0 0 400 400"><line x1="20" y1="200.0" x2="20" y2="200.0" stroke="#ffd166" stroke-width="4" opacity=".85"/><line x1="29" y1="218.8" x2="29" y2="181.2" stroke="#f59ca3" stroke-width="4" opacity=".85"/><line x1="38" y1="234.3" x2="38" y2="165.7" stroke="#b9a2ff" stroke-width="4" opacity=".85"/><line x1="47" y1="243.8" x2="47" y2="156.2" stroke="#8fd3ff" stroke-width="4" opacity=".85"/><line x1="56" y1="245.7" x2="56" y2="154.3" stroke="#ffd166" stroke-width="4" opacity=".85"/><line x1="65" y1="239.7" x2="65" y2="160.3" stroke="#f59ca3" stroke-width="4" opacity=".85"/><line x1="74" y1="226.8" x2="74" y2="173.2" stroke="#b9a2ff" stroke-width="4" opacity=".85"/><line x1="83" y1="209.2" x2="83" y2="190.8" stroke="#8fd3ff" stroke-width="4" opacity=".85"/><line x1="92" y1="190.0" x2="92" y2="210.0" stroke="#ffd166" stroke-width="4" opacity=".85"/><line x1="101" y1="172.6" x2="101" y2="227.4" stroke="#f59ca3" stroke-width="4" opacity=".85"/><line x1="110" y1="159.9" x2="110" y2="240.1" stroke="#b9a2ff" stroke-width="4" opacity=".85"/><line x1="119" y1="154.2" x2="119" y2="245.8" stroke="#8fd3ff" stroke-width="4" opacity=".85"/><line x1="128" y1="156.4" x2="128" y2="243.6" stroke="#ffd166" stroke-width="4" opacity=".85"/><line x1="137" y1="166.3" x2="137" y2="233.7" stroke="#f59ca3" stroke-width="4" opacity=".85"/><line x1="146" y1="182.0" x2="146" y2="218.0" stroke="#b9a2ff" stroke-width="4" opacity=".85"/><line x1="155" y1="200.8" x2="155" y2="199.2" stroke="#8fd3ff" stroke-width="4" opacity=".85"/><line x1="164" y1="219.5" x2="164" y2="180.5" stroke="#ffd166" stroke-width="4" opacity=".85"/><line x1="173" y1="234.8" x2="173" y2="165.2" stroke="#f59ca3" stroke-width="4" opacity=".85"/><line x1="182" y1="244.0" x2="182" y2="156.0" stroke="#b9a2ff" stroke-width="4" opacity=".85"/><line x1="191" y1="245.6" x2="191" y2="154.4" stroke="#8fd3ff" stroke-width="4" opacity=".85"/><line x1="200" y1="239.3" x2="200" y2="160.7" stroke="#ffd166" stroke-width="4" opacity=".85"/><line x1="209" y1="226.2" x2="209" y2="173.8" stroke="#f59ca3" stroke-width="4" opacity=".85"/><line x1="218" y1="208.5" x2="218" y2="191.5" stroke="#b9a2ff" stroke-width="4" opacity=".85"/><line x1="227" y1="189.3" x2="227" y2="210.7" stroke="#8fd3ff" stroke-width="4" opacity=".85"/><line x1="236" y1="172.0" x2="236" y2="228.0" stroke="#ffd166" stroke-width="4" opacity=".85"/><line x1="245" y1="159.5" x2="245" y2="240.5" stroke="#f59ca3" stroke-width="4" opacity=".85"/><line x1="254" y1="154.1" x2="254" y2="245.9" stroke="#b9a2ff" stroke-width="4" opacity=".85"/><line x1="263" y1="156.7" x2="263" y2="243.3" stroke="#8fd3ff" stroke-width="4" opacity=".85"/><line x1="272" y1="166.8" x2="272" y2="233.2" stroke="#ffd166" stroke-width="4" opacity=".85"/><line x1="281" y1="182.7" x2="281" y2="217.3" stroke="#f59ca3" stroke-width="4" opacity=".85"/><line x1="290" y1="201.5" x2="290" y2="198.5" stroke="#b9a2ff" stroke-width="4" opacity=".85"/><line x1="299" y1="220.2" x2="299" y2="179.8" stroke="#8fd3ff" stroke-width="4" opacity=".85"/><line x1="308" y1="235.3" x2="308" y2="164.7" stroke="#ffd166" stroke-width="4" opacity=".85"/><line x1="317" y1="244.2" x2="317" y2="155.8" stroke="#f59ca3" stroke-width="4" opacity=".85"/><line x1="326" y1="245.5" x2="326" y2="154.5" stroke="#b9a2ff" stroke-width="4" opacity=".85"/><line x1="335" y1="238.9" x2="335" y2="161.1" stroke="#8fd3ff" stroke-width="4" opacity=".85"/><line x1="344" y1="225.5" x2="344" y2="174.5" stroke="#ffd166" stroke-width="4" opacity=".85"/><line x1="353" y1="207.7" x2="353" y2="192.3" stroke="#f59ca3" stroke-width="4" opacity=".85"/><line x1="362" y1="188.5" x2="362" y2="211.5" stroke="#b9a2ff" stroke-width="4" opacity=".85"/><line x1="371" y1="171.4" x2="371" y2="228.6" stroke="#8fd3ff" stroke-width="4" opacity=".85"/><line x1="380" y1="159.2" x2="380" y2="240.8" stroke="#ffd166" stroke-width="4" opacity=".85"/><path d="M20.0 200.0 L22.2 204.8 L24.5 209.6 L26.8 214.3 L29.0 218.8 L31.2 223.1 L33.5 227.1 L35.8 230.8 L38.0 234.3 L40.2 237.3 L42.5 239.9 L44.8 242.1 L47.0 243.8 L49.2 245.0 L51.5 245.8 L53.8 246.0 L56.0 245.7 L58.2 244.9 L60.5 243.7 L62.8 241.9 L65.0 239.7 L67.2 237.1 L69.5 234.0 L71.8 230.6 L74.0 226.8 L76.2 222.7 L78.5 218.4 L80.8 213.9 L83.0 209.2 L85.2 204.4 L87.5 199.6 L89.8 194.8 L92.0 190.0 L94.2 185.4 L96.5 180.9 L98.8 176.6 L101.0 172.6 L103.2 168.9 L105.5 165.5 L107.8 162.5 L110.0 159.9 L112.2 157.8 L114.5 156.1 L116.8 154.9 L119.0 154.2 L121.2 154.0 L123.5 154.3 L125.8 155.1 L128.0 156.4 L130.2 158.2 L132.5 160.5 L134.8 163.2 L137.0 166.3 L139.2 169.7 L141.5 173.5 L143.8 177.6 L146.0 182.0 L148.2 186.5 L150.5 191.2 L152.8 195.9 L155.0 200.8 L157.2 205.6 L159.5 210.3 L161.8 215.0 L164.0 219.5 L166.2 223.7 L168.5 227.7 L170.8 231.4 L173.0 234.8 L175.2 237.7 L177.5 240.3 L179.8 242.4 L182.0 244.0 L184.2 245.2 L186.5 245.8 L188.8 246.0 L191.0 245.6 L193.2 244.8 L195.5 243.4 L197.8 241.6 L200.0 239.3 L202.2 236.6 L204.5 233.5 L206.8 230.0 L209.0 226.2 L211.2 222.0 L213.5 217.7 L215.8 213.1 L218.0 208.5 L220.2 203.7 L222.5 198.8 L224.8 194.0 L227.0 189.3 L229.2 184.6 L231.5 180.2 L233.8 175.9 L236.0 172.0 L238.2 168.3 L240.5 165.0 L242.8 162.0 L245.0 159.5 L247.2 157.5 L249.5 155.9 L251.8 154.7 L254.0 154.1 L256.2 154.0 L258.5 154.4 L260.8 155.3 L263.0 156.7 L265.2 158.6 L267.5 160.9 L269.8 163.6 L272.0 166.8 L274.2 170.3 L276.5 174.2 L278.8 178.3 L281.0 182.7 L283.2 187.2 L285.5 191.9 L287.8 196.7 L290.0 201.5 L292.2 206.4 L294.5 211.1 L296.8 215.7 L299.0 220.2 L301.2 224.4 L303.5 228.3 L305.8 232.0 L308.0 235.3 L310.2 238.2 L312.5 240.6 L314.8 242.7 L317.0 244.2 L319.2 245.3 L321.5 245.9 L323.8 246.0 L326.0 245.5 L328.2 244.6 L330.5 243.2 L332.8 241.3 L335.0 238.9 L337.2 236.1 L339.5 232.9 L341.8 229.4 L344.0 225.5 L346.2 221.4 L348.5 217.0 L350.8 212.4 L353.0 207.7 L355.2 202.9 L357.5 198.1 L359.8 193.3 L362.0 188.5 L364.2 183.9 L366.5 179.5 L368.8 175.3 L371.0 171.4 L373.2 167.7 L375.5 164.5 L377.8 161.6 L380.0 159.2" stroke="#8fd3ff" stroke-width="7" fill="none"/><path d="M20.0 200.0 L22.2 195.2 L24.5 190.4 L26.8 185.7 L29.0 181.2 L31.2 176.9 L33.5 172.9 L35.8 169.2 L38.0 165.7 L40.2 162.7 L42.5 160.1 L44.8 157.9 L47.0 156.2 L49.2 155.0 L51.5 154.2 L53.8 154.0 L56.0 154.3 L58.2 155.1 L60.5 156.3 L62.8 158.1 L65.0 160.3 L67.2 162.9 L69.5 166.0 L71.8 169.4 L74.0 173.2 L76.2 177.3 L78.5 181.6 L80.8 186.1 L83.0 190.8 L85.2 195.6 L87.5 200.4 L89.8 205.2 L92.0 210.0 L94.2 214.6 L96.5 219.1 L98.8 223.4 L101.0 227.4 L103.2 231.1 L105.5 234.5 L107.8 237.5 L110.0 240.1 L112.2 242.2 L114.5 243.9 L116.8 245.1 L119.0 245.8 L121.2 246.0 L123.5 245.7 L125.8 244.9 L128.0 243.6 L130.2 241.8 L132.5 239.5 L134.8 236.8 L137.0 233.7 L139.2 230.3 L141.5 226.5 L143.8 222.4 L146.0 218.0 L148.2 213.5 L150.5 208.8 L152.8 204.1 L155.0 199.2 L157.2 194.4 L159.5 189.7 L161.8 185.0 L164.0 180.5 L166.2 176.3 L168.5 172.3 L170.8 168.6 L173.0 165.2 L175.2 162.3 L177.5 159.7 L179.8 157.6 L182.0 156.0 L184.2 154.8 L186.5 154.2 L188.8 154.0 L191.0 154.4 L193.2 155.2 L195.5 156.6 L197.8 158.4 L200.0 160.7 L202.2 163.4 L204.5 166.5 L206.8 170.0 L209.0 173.8 L211.2 178.0 L213.5 182.3 L215.8 186.9 L218.0 191.5 L220.2 196.3 L222.5 201.2 L224.8 206.0 L227.0 210.7 L229.2 215.4 L231.5 219.8 L233.8 224.1 L236.0 228.0 L238.2 231.7 L240.5 235.0 L242.8 238.0 L245.0 240.5 L247.2 242.5 L249.5 244.1 L251.8 245.3 L254.0 245.9 L256.2 246.0 L258.5 245.6 L260.8 244.7 L263.0 243.3 L265.2 241.4 L267.5 239.1 L269.8 236.4 L272.0 233.2 L274.2 229.7 L276.5 225.8 L278.8 221.7 L281.0 217.3 L283.2 212.8 L285.5 208.1 L287.8 203.3 L290.0 198.5 L292.2 193.6 L294.5 188.9 L296.8 184.3 L299.0 179.8 L301.2 175.6 L303.5 171.7 L305.8 168.0 L308.0 164.7 L310.2 161.8 L312.5 159.4 L314.8 157.3 L317.0 155.8 L319.2 154.7 L321.5 154.1 L323.8 154.0 L326.0 154.5 L328.2 155.4 L330.5 156.8 L332.8 158.7 L335.0 161.1 L337.2 163.9 L339.5 167.1 L341.8 170.6 L344.0 174.5 L346.2 178.6 L348.5 183.0 L350.8 187.6 L353.0 192.3 L355.2 197.1 L357.5 201.9 L359.8 206.7 L362.0 211.5 L364.2 216.1 L366.5 220.5 L368.8 224.7 L371.0 228.6 L373.2 232.3 L375.5 235.5 L377.8 238.4 L380.0 240.8" stroke="#b9a2ff" stroke-width="7" fill="none"/><text x="200" y="300" text-anchor="middle" fill="#ffd166" font-family="Outfit,sans-serif" font-weight="700" font-size="20">CYP1A2 · HTR2A · MCT1 · HFE</text></svg><p class="cap">The gene<small>Small differences, different responses</small></p></div>
+</div>
+
+<nav aria-label="Sections"><div class="scroll" id="navlinks">
+<a href="#mouth">Mouth</a><a href="#esophagus">Esophagus</a><a href="#stomach">Stomach</a><a href="#duodenum">Duodenum</a><a href="#jejunum">Jejunum</a><a href="#ileum">Ileum</a><a href="#colon">Colon</a><a href="#exit">References</a>
+</div><div id="track"><div id="fill"></div><div id="bw"><div id="bolus"></div></div></div></nav>
+<main>
+
+<section id="mouth" data-organ="mouth">
+ <div>
+  <p class="organ">Mouth · where digestion starts</p>
+  <h1>Nutrigenomics <span>and</span> Athletic Performance</h1>
+  <p class="by">By Sawyer Stern</p>
+  <span class="course">Current Issues in Food and Nutrition</span>
+  <div class="genes" id="genes" aria-label="Genes covered in this talk">
+   <button data-g="0" data-to="duodenum">CYP1A2</button>
+   <button data-g="1" data-to="duodenum">HTR2A</button>
+   <button data-g="2" data-to="jejunum">MCT1</button>
+   <button data-g="3" data-to="ileum">HFE</button>
+  </div>
+  <p class="hint">Scroll to spin the helix that runs the whole length of the gut. Point at a gene to light it up on the strand, tap to jump to its study. Point at the helix to read its bases.</p>
+  <a class="swallow" href="#esophagus"><i></i>Swallow and scroll down the tract</a>
+  <button id="replay" type="button">Replay the intro</button>
+ </div>
+ <div class="hx" id="heroHx" aria-hidden="true"></div>
+</section>
+
+<section id="esophagus" data-organ="esophagus" class="R">
+ <div class="lumen">
+ <p class="organ">Esophagus · 01 Introduction</p>
+ <h2>Introduction</h2>
+ <p class="lead">The sport environment is dynamic, progressive, innovative, and extremely competitive. <cite>(Guest et al., 2019)</cite></p>
+ <div class="pair">
+  <div><b>Past</b><span class="big">Intensive training, minor nutrition focus</span></div>
+  <div><b>Currently</b><span class="big">Intensive training, nutrition as a key role</span><ul><li>Technology</li><li>Genetics</li></ul></div>
+ </div>
+ <p>Athletes are seeking evidence-based, safe and legal approaches that provide a competitive edge.</p>
+
+ <h3>Nutrition’s role in athletics</h3>
+ <p>“One size fits all” is no longer relevant.</p>
+ <ul><li>We must adapt to personalized nutrition strategies</li><li>…because of genetic differences</li></ul>
+ <blockquote>“Nutrition plans need to be personalized to the individual athlete… and take into account the specificity and uniqueness of responses to various strategies.”<footer>Joint statement: American College of Sports Medicine, the Academy of Nutrition and Dietetics, and Dietitians of Canada</footer></blockquote>
+ <p><strong>Personalized nutrition:</strong> individual genetic profiles guide tailored dietary recommendations, optimizing health outcomes and managing chronic diseases more effectively. <cite>(Singar et al., 2024)</cite></p>
+
+ <h3>Table of contents</h3>
+ <div class="toc">
+  <a href="#esophagus"><small>01</small>Introduction</a><a href="#purpose"><small>02</small>Purpose</a>
+  <a href="#method"><small>03</small>Methodology</a><a href="#duodenum"><small>04</small>Findings</a>
+  <a href="#colon"><small>05</small>Discussion</a><a href="#implications"><small>06</small>Implications</a>
+  <a href="#conclusion"><small>07</small>Conclusion</a><a href="#exit"><small>08</small>References</a>
+ </div>
+ </div>
+ <div class="hx" aria-hidden="true"></div>
+</section>
+
+<section id="stomach" data-organ="stomach" class="L">
+ <div class="lumen">
+ <p class="organ">Stomach · breaking it down</p>
+ <h2>Nutrigenomics</h2>
+ <p class="lead">The use of genomic information and genetic testing technologies to examine the role of individual genetic differences in modifying one’s response to nutrients and other food components. <cite>(Guest et al., 2019)</cite></p>
+
+ <h3 id="purpose">02 · Objectives</h3>
+ <div class="pair">
+  <div><b>Question</b>Can nutrigenomics be utilized to optimize athletic performance through personalized nutrition strategies?</div>
+  <div><b>Hypothesis</b>Athletes who follow nutrition interventions tailored to their genetic profiles will exhibit improved endurance, strength, and performance compared to athletes following non-personalized dietary recommendations.</div>
+ </div>
+
+ <h3 id="method">03 · Methodology</h3>
+ <div class="meta"><span>Databases: UM Libraries, Scopus</span><span>Last 15 years</span><span>English only</span></div>
+ <p>Search results by keyword:</p>
+ <div class="key"><span><i style="background:var(--dna)"></i>Scopus</span><span><i style="background:var(--pink)"></i>UM Libraries</span></div>
+ <div class="bars" id="mbars"></div>
+ </div>
+ <div class="hx" aria-hidden="true"></div>
+</section>
+
+<section id="duodenum" data-organ="small" class="study R">
+ <div class="lumen">
+ <p class="organ">Duodenum · 04 Findings, study 1</p>
+ <span class="tag">CYP1A2 · HTR2A · caffeine</span>
+ <h2>Effect of caffeine on endurance performance in athletes may depend on HTR2A and CYP1A2 genotypes</h2>
+ <h3>Background</h3>
+ <ul>
+  <li>The CYP1A2 genotype categorizes individuals as slow (AC or CC) or fast (AA) caffeine metabolizers.<ul><li>Slow: elevated health risks</li><li>Fast: caffeine-induced performance benefits</li></ul></li>
+  <li>The serotonin receptor encoded by the HTR2A gene is associated with vasoconstriction, and its polymorphism is associated with mood disorders and CVD.</li>
+ </ul>
+ <p><strong>Objective:</strong> determine whether variation in the HTR2A gene modifies the ergogenic effects of caffeine on endurance and performance by CYP1A2 genotype.</p>
+ <h3>Design</h3>
+ <div class="meta"><span>Double blind, placebo-controlled</span><span>100 competitive male athletes, age 18–30</span><span>10 km cycling time trial, 4 times, 1 week apart</span><span>DNA samples collected for genotyping</span></div>
+
+ <div class="lab">
+  <h4>Try it: pick a genotype and see the caffeine response</h4>
+  <div class="seg" id="cyp"><b>CYP1A2</b><button aria-pressed="true" data-v="AA">AA · fast</button><button aria-pressed="false" data-v="slow">AC / CC · slow</button></div>
+  <div class="seg" id="htr"><b>HTR2A</b><button aria-pressed="true" data-v="CC">CC</button><button aria-pressed="false" data-v="TT">TT</button></div>
+  <div class="out" id="cafOut"></div>
+  <p class="note">Each line restates a finding from the study; the combined line appears only for the pairing the study named.</p>
+ </div>
+
+ <div class="quiz" data-ok="Right: AA fast metabolizers had the greatest performance improvement, strongest when paired with HTR2A CC." data-no="Not quite: slow metabolizers saw little or no benefit, and sometimes worse performance."><h4>Quick check</h4><p>Which CYP1A2 genotype got the biggest boost from caffeine?</p><div class="opts"><button data-c="1">AA, fast metabolizer</button><button data-c="0">AC or CC, slow metabolizer</button></div><p class="why" aria-live="polite"></p></div>
+ <div class="limits">
+  <div><h3>Conclusion</h3><ul><li>Caffeine’s ergogenic effects are impacted by genes</li><li>Strongest benefits shown in HTR2A CC individuals who are CYP1A2 AA fast metabolizers</li><li>More research needed</li></ul></div>
+  <div><h3>Limitations</h3><ul><li>Sample size and demographic</li><li>Baseline variability</li><li>Limited statistical power</li><li>Generalizability</li></ul></div>
+ </div>
+ </div>
+ <div class="hx" aria-hidden="true"></div>
+</section>
+
+<section id="jejunum" data-organ="small" class="study L">
+ <div class="lumen">
+ <p class="organ">Jejunum · study 2</p>
+ <span class="tag">MCT1 · lactate · potassium</span>
+ <h2>Effect of MCT1 A1470T polymorphism on lactate and potassium concentrations after caffeine ingestion during acute resistance exercise</h2>
+ <h3>Background</h3>
+ <ul>
+  <li>The MCT1 transporter regulates lactate and pyruvate transport for energy production during physical activity.<ul><li>A polymorphism may result in slower or faster clearance, meaning slower or faster recovery.</li></ul></li>
+  <li>Potassium (K+) is released during muscle contraction.<ul><li>It may be enhanced by caffeine, influencing recovery.</li></ul></li>
+ </ul>
+ <p><strong>Objective:</strong> investigate MCT1 polymorphism effects on lactate and K+ response during resistance exercise with caffeine ingestion.</p>
+ <h3>Design</h3>
+ <div class="meta"><span>Randomized, placebo-controlled, crossover</span><span>30 resistance-trained men (~22 years), 1+ year of training, light caffeine consumers</span><span>Capsules at 6 mg/kg</span><span>3 trials separated by one week</span><span>Resistance exercises</span><span>K+ and lactate measured pre and post</span></div>
+
+ <div class="lab">
+  <h4>Try it: switch genotype and capsule</h4>
+  <div class="tog" id="mct"><b>MCT1 genotype</b><button aria-pressed="true" data-v="A">A allele carrier</button><button aria-pressed="false" data-v="TT">TT</button></div>
+  <div class="tog" id="cap"><b>Capsule</b><button aria-pressed="true" data-v="caf">Caffeine</button><button aria-pressed="false" data-v="pla">Placebo</button></div>
+  <div class="lvl"><span>Blood lactate</span><div class="t"><i id="lacBar"></i></div></div>
+  <div class="lvl"><span>Post-exercise K+</span><div class="t"><i id="kBar"></i></div></div>
+  <div class="out" id="mctOut"></div>
+  <p class="note">Bar lengths are relative and qualitative (higher or lower), drawn from the study summary, not measured values.</p>
+ </div>
+
+ <div class="quiz" data-ok="Right: the TT genotype is associated with enhanced clearance and recovery." data-no="Not quite: A allele carriers had higher lactate under caffeine, a sign of slower clearance."><h4>Quick check</h4><p>Which MCT1 genotype was linked to better lactate clearance and recovery?</p><div class="opts"><button data-c="0">A allele carriers</button><button data-c="1">TT</button></div><p class="why" aria-live="polite"></p></div>
+ <div class="limits">
+  <div><h3>Conclusion</h3><ul><li>Caffeine increases lactate production during exercise</li><li>MCT1 TT genotype is associated with enhanced clearance and recovery</li><li>MCT1 TT carriers had a blunted caffeine response</li><li>MCT1 genotype influences lactate and K+ dynamics</li><li>More research needed</li></ul></div>
+  <div><h3>Limitations</h3><ul><li>Sample size</li><li>Population diversity</li><li>Intracellular lactate not measured</li><li>Did not assess lactate transport efficiency and Na/K ATPase pump activity</li></ul></div>
+ </div>
+ </div>
+ <div class="hx" aria-hidden="true"></div>
+</section>
+
+<section id="ileum" data-organ="small" class="study R">
+ <div class="lumen">
+ <p class="organ">Ileum · study 3, where iron is absorbed</p>
+ <span class="tag">HFE · iron · endurance</span>
+ <h2>HFE genotype and endurance performance in competitive male athletes</h2>
+ <h3>Background</h3>
+ <ul>
+  <li>HFE genotypes are found in elite endurance athletes.<ul><li>HFE has a role in iron regulation.</li></ul></li>
+  <li>The polymorphism is associated with hereditary hemochromatosis.<ul><li>A potential competitive advantage.</li></ul></li>
+ </ul>
+ <p><strong>Objective:</strong> determine whether HFE risk genotypes are associated with an athlete’s endurance performance as well as their maximal aerobic capacity.</p>
+ <h3>Design</h3>
+ <div class="meta"><span>Randomized, double-blind, crossover</span><span>100 competitive male athletes (~25 yrs)</span><span>10 km cycling time, VO₂peak test</span></div>
+
+ <div class="lab">
+  <h4>Results by HFE genotype</h4>
+  <div class="tog" id="hfe"><b>Show</b><button aria-pressed="true" data-v="time">10 km time</button><button aria-pressed="false" data-v="vo2">VO₂peak</button></div>
+  <div class="chart" id="hfeChart"></div>
+  <p class="note" id="hfeNote"></p>
+ </div>
+
+ <div class="quiz" data-ok="Right: C282Y drove most of the effects on endurance and VO₂peak." data-no="Not quite: the H63D results were inconclusive."><h4>Quick check</h4><p>Which HFE variant drove most of the effect?</p><div class="opts"><button data-c="1">C282Y</button><button data-c="0">H63D</button></div><p class="why" aria-live="polite"></p></div>
+ <div class="limits">
+  <div><h3>Conclusion</h3><ul><li>First study to examine this link</li><li>C282Y variant drove most effects</li><li>HFE risk genotypes associated with improved endurance and VO₂peak in male athletes<ul><li>Potential mechanism: enhanced oxygen delivery and iron availability</li></ul></li></ul></div>
+  <div><h3>Limitations</h3><ul><li>Sample size</li><li>Variety of athletic backgrounds</li><li>Uncontrolled variables</li><li>Population diversity</li><li>H63D variant inconclusive</li></ul></div>
+ </div>
+ </div>
+ <div class="hx" aria-hidden="true"></div>
+</section>
+
+<section id="colon" data-organ="large" class="L">
+ <div class="lumen">
+ <p class="organ">Colon · 05 Discussion</p>
+ <h2>Discussion</h2>
+ <div class="three four" data-deep="dDeep"><button type="button" class="dc" data-k="0" aria-controls="dDeep"><svg width="54" height="54" viewBox="0 0 54 54"><path d="M14 4c0 16 26 30 26 46M40 4C40 20 14 34 14 50" stroke="#8fd3ff" stroke-width="4" fill="none"/><path d="M17 14h20M15 27h24M17 40h20" stroke="#ffd166" stroke-width="3"/></svg>Genetic variation strongly influences ergogenic responses</button><button type="button" class="dc" data-k="1" aria-controls="dDeep"><svg width="54" height="54" viewBox="0 0 54 54"><path d="M27 6a21 21 0 1 1-20 27" stroke="#f59ca3" stroke-width="4" fill="none"/><path d="M4 26l3 8 8-4" stroke="#f59ca3" stroke-width="4" fill="none"/><circle cx="27" cy="27" r="5" fill="#ffd166"/></svg>Recovery and fatigue are gene-dependent</button><button type="button" class="dc" data-k="2" aria-controls="dDeep"><svg width="54" height="54" viewBox="0 0 54 54"><path d="M8 40c6-10 12-10 19 0s13 10 19 0" stroke="#f59ca3" stroke-width="4" fill="none"/><circle cx="16" cy="18" r="5" fill="#8fd3ff"/><circle cx="30" cy="12" r="4" fill="#b9a2ff"/><circle cx="40" cy="22" r="5" fill="#ffd166"/></svg>Nutrient bioavailability affects performance</button><button type="button" class="dc" data-k="3" aria-controls="dDeep"><svg width="54" height="54" viewBox="0 0 54 54"><path d="M27 6v42M12 14h30M12 14l-7 16h14zM42 14l-7 16h14z" stroke="#ffd166" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>Practical and ethical considerations</button></div>
+ <div class="deep" id="dDeep" aria-live="polite"><p class="dh">Hover over a card (or tap it) to dig deeper.</p></div>
+
+ <h3 id="conclusion">07 · Conclusion</h3>
+ <p class="concl">Athletes following nutrition strategies tailored to their genetic profiles can improve endurance, strength, and recovery compared to generic guidelines.</p>
+
+ <h3 id="implications">06 · Implications</h3>
+ <div class="impl" data-deep="iDeep"><button type="button" class="dc" data-k="0" aria-controls="iDeep">Personalized nutrition planning</button><button type="button" class="dc" data-k="1" aria-controls="iDeep">Targeted supplementation</button><button type="button" class="dc" data-k="2" aria-controls="iDeep">Reduced trial and error</button><button type="button" class="dc" data-k="3" aria-controls="iDeep">Long-term health</button><button type="button" class="dc" data-k="4" aria-controls="iDeep">Commercial potential and future research</button></div>
+ <div class="deep" id="iDeep" aria-live="polite"><p class="dh">Hover over an implication (or tap it) to see what it means in practice.</p></div>
+ </div>
+ <div class="hx" aria-hidden="true"></div>
+</section>
+
+<section id="exit" data-organ="exit" class="R">
+ <div class="lumen">
+ <p class="organ">End of the tract · 08 References</p>
+ <p class="thanks">Thank you</p>
+ <details class="refbox"><summary>References <span>(9 sources)</span></summary>
+ <ul class="refs">
+  <li>Guest, N. S., Corey, P., Tyrrell, P. N., &amp; El-Sohemy, A. (2022). Effect of caffeine on endurance performance in athletes may depend on HTR2A and CYP1A2 genotypes. <em>Journal of Strength and Conditioning Research, 36</em>(9), 2486–2492. <a href="https://doi.org/10.1519/JSC.0000000000003665">https://doi.org/10.1519/JSC.0000000000003665</a></li>
+  <li>Guest, N. S., Garcia-Bailo, B., Eny, K., Joffre, S., &amp; El-Sohemy, A. (2019). The future of genetically based nutritional and pharmacological ergogenic aids in sport. In <em>Sports, Exercise, and Nutritional Genomics</em> (pp. 461–485). <a href="https://doi.org/10.1016/B978-0-12-816193-7.00020-8">https://doi.org/10.1016/B978-0-12-816193-7.00020-8</a></li>
+  <li>Rahimi, M. R., Faraji, H., Hajipoor, S. R., &amp; Ahmetov, I. I. (2024). Effect of MCT1 A1470T polymorphism on lactate and potassium concentrations after caffeine ingestion during acute resistance exercise. <em>Nutrients, 16</em>(24), 4396. <a href="https://doi.org/10.3390/nu16244396">https://doi.org/10.3390/nu16244396</a></li>
+  <li>Thakkar, D., Sicova, M., Guest, N. S., Garcia-Bailo, B., &amp; El-Sohemy, A. (2021). HFE genotype and endurance performance in competitive male athletes. <em>Medicine &amp; Science in Sports &amp; Exercise, 53</em>(7), 1385–1390. <a href="https://doi.org/10.1249/MSS.0000000000002595">https://doi.org/10.1249/MSS.0000000000002595</a></li>
+  <li class="xref">Additional sources cited in the term paper:</li>
+  <li>Bedrač, L., Deutsch, L., Terzić, S., Červek, M., Šelb, J., Ašič, U., Verstraeten, L. M. G., Kuščer, E., &amp; Cvetko, F. (2024). Towards precision sports nutrition for endurance athletes: A scoping review of application of omics and wearables technologies. <em>Nutrients, 16</em>(22), 3943. <a href="https://doi.org/10.3390/nu16223943">https://doi.org/10.3390/nu16223943</a></li>
+  <li>Guest, N. S., Horne, J., Vanderhout, S. M., &amp; El-Sohemy, A. (2019). Sport nutrigenomics: Personalized nutrition for athletic performance. <em>Frontiers in Nutrition</em>. <a href="https://www.frontiersin.org/journals/nutrition/articles/10.3389/fnut.2019.00008/full">https://www.frontiersin.org/journals/nutrition/articles/10.3389/fnut.2019.00008/full</a></li>
+  <li>Kardasis, W., Naquin, E. R., Garg, R., Arun, T., Gopianand, J. S., Karmakar, E., &amp; Gnana-Prakasam, J. P. (2023). The IRONy in athletic performance. <em>Nutrients</em>. <a href="https://www.mdpi.com/2072-6643/15/23/4945">https://www.mdpi.com/2072-6643/15/23/4945</a></li>
+  <li>Penggalih, M. H. S. T., Sutanto, Y. S., Taslim, N. A., Syahputra, R. A., Hardinsyah, H., Tjandrawinata, R. R., &amp; Nurkolis, F. (2025). Precision nutrition in sports science: An opinion on OMICS-based personalization and athletic outcomes. <em>Frontiers in Nutrition</em>. <a href="https://www.frontiersin.org/journals/nutrition/articles/10.3389/fnut.2025.1611440/full">https://www.frontiersin.org/journals/nutrition/articles/10.3389/fnut.2025.1611440/full</a></li>
+  <li>Singar, S., Nagpal, R., Arjmandi, B. H., &amp; Akhavan, N. S. (2024). Personalized nutrition: Tailoring dietary recommendations through genetic insights. <em>Nutrients, 16</em>(16), 2673. <a href="https://doi.org/10.3390/nu16162673">https://doi.org/10.3390/nu16162673</a></li>
+ </ul></details>
+ </div>
+ <div class="hx" aria-hidden="true"></div>
+</section>
+</main>
+<div id="pop" role="dialog" aria-live="polite"></div>
+<footer class="end">Nutrigenomics and Athletic Performance · Sawyer Stern · Current Issues in Food and Nutrition</footer>
+
+<script>
+{
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s);
+const BASE={A:'#ffd166',T:'#f59ca3',C:'#8fd3ff',G:'#b9a2ff'};
+const seq='ATGCCGTAGCATTGCAGTCGATCGGATCCATG';
+const comp={A:'T',T:'A',C:'G',G:'C'};
+
+/* ---------- methodology bars ---------- */
+const M=[['Nutrigenomics',2257,4306],['Nutrigenomics and Sport',25,137],['Nutrigenomics and Athletes',21,27],['Nutrigenomics and Performance',4110,356],['Nutrigenomics and Sport and Performance',15,35],['Nutrigenomics and Performance and Athletes',17,23]];
+const mx=4306;
+$('#mbars').innerHTML=M.map(([k,s,u])=>`<div class="row"><div class="k">${k}</div>
+<div class="bar"><span class="s" style="width:${s/mx*80}%"></span><em class="num" data-v="${s}">${s.toLocaleString()}</em></div>
+<div class="bar"><span class="u" style="width:${u/mx*80}%"></span><em class="num" data-v="${u}">${u.toLocaleString()}</em></div></div>`).join('');
+
+/* ---------- toggles ---------- */
+function fade(el,i){if(!el.animate)return;el.animate(still?[{opacity:0},{opacity:1}]:[{opacity:0,transform:'translateY(4px)',filter:'blur(2px)'},{opacity:1,transform:'none',filter:'blur(0)'}],{duration:220,delay:[0,45,95][i]||0,easing:'cubic-bezier(.23,1,.32,1)',fill:'backwards'})}
+function group(id,fn){const g=$(id);g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn()});}
+const val=id=>$(id+' [aria-pressed=true]').dataset.v;
+
+function caf(){
+ const c=val('#cyp'),h=val('#htr');const o=[];
+ o.push(c==='AA'?'CYP1A2 AA (fast metabolizer): greatest performance improvement from caffeine.':'CYP1A2 AC/CC (slow metabolizer): little or no benefit from caffeine, and sometimes impaired performance.');
+ o.push(h==='CC'?'HTR2A CC: improvement with 4 mg/kg caffeine, about 1.7 min faster on the 10 km trial.':'HTR2A TT: minimal improvement with caffeine.');
+ let html=o.map(t=>`<div>${t}</div>`).join('');
+ if(c==='AA'&&h==='CC')html+='<div class="win">Combined, CYP1A2 AA + HTR2A CC: the strongest ergogenic response to caffeine.</div>';
+ $('#cafOut').innerHTML=html;[...$('#cafOut').children].forEach(fade);
+}
+group('#cyp',caf);group('#htr',caf);caf();
+
+function mct(){
+ const g=val('#mct'),c=val('#cap');
+ const lac=g==='A'?(c==='caf'?88:60):(c==='caf'?62:38);
+ const k=g==='A'?82:(c==='caf'?45:72);
+ $('#lacBar').style.transform=`scaleX(${lac/100})`;$('#kBar').style.transform=`scaleX(${k/100})`;
+ const o=[];
+ if(g==='A'){o.push('Lactate: A allele carriers had higher lactate before and after exercise under caffeine than TT carriers, a sign of slower clearance.');o.push('K+: A allele carriers had higher concentrations post-exercise, regardless of placebo or caffeine.');}
+ else{o.push('Lactate: the TT genotype is associated with enhanced lactate clearance and recovery. Caffeine increases lactate production during exercise.');o.push(c==='pla'?'K+: TT carriers showed increased post-exercise concentration under placebo.':'K+: in TT carriers, caffeine blunted the post-exercise rise seen under placebo.');}
+ $('#mctOut').innerHTML=o.map(t=>`<div>${t}</div>`).join('');[...$('#mctOut').children].forEach(fade);
+}
+group('#mct',mct);group('#cap',mct);mct();
+
+const H={time:{u:'min',lab:'10 km time trial',max:20,d:[['Low',18.3,'#e7b8b8'],['Medium/High',17.0,'#8fd3ff']],n:'Faster is better. The medium/high risk group was significantly faster (p < 0.05).'},
+ vo2:{u:'ml/kg/min',lab:'VO₂peak',max:60,d:[['Low',46.7,'#e7b8b8'],['Medium/High',54.7,'#8fd3ff']],n:'Higher is better. The medium/high risk group had a significantly higher VO₂peak (p < 0.05).'}};
+function hfe(){const h=H[val('#hfe')];
+ const c=$('#hfeChart');if(!c.children.length)c.innerHTML=h.d.map(()=>'<div class="cbar"><span></span><div class="t"><i></i><b></b></div></div>').join('');
+ h.d.forEach(([k,v,col],i)=>{const r=c.children[i];r.querySelector('span').textContent=k;const bar=r.querySelector('i');bar.style.background=col;bar.style.transform=`scaleX(${v/h.max})`;
+  const b=r.querySelector('b');const prev=parseFloat(b.textContent)||0;b.dataset.v=v;b.dataset.u=h.u;b.dataset.d=1;if(c.classList.contains('go'))countUp(b,prev);else b.textContent=v.toFixed(1)+' '+h.u});
+ $('#hfeNote').textContent=h.n+' Values in '+h.u+', approximate, read off the study figure shown in the presentation.';}
+group('#hfe',hfe);hfe();
+
+/* ---------- one line at a time, as the helix turns ---------- */
+const UNITS='.organ,h1,h2,h3,h4,.lead,p,blockquote,li,.pair>div,.meta span,.toc a,.three>.dc,.impl>.dc,.deep,.tag,.key,.row,.lvl,.seg,.tog,.out,.chart,.genes button,.course,.swallow';
+const flashes=[];let qT=0;
+function show(el){const now=performance.now();qT=Math.max(qT,now);const d=qT-now;qT+=d>400?35:75;
+ setTimeout(()=>{el.classList.add('in');const r=el.getBoundingClientRect();flashes.push({gy:r.top+scrollY+Math.min(r.height,40)/2,t:performance.now()});if(still)frame(0)},d)}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;show(e.target);io.unobserve(e.target)}),{rootMargin:'0px 0px -12% 0px'});
+function countUp(n,from=0){const v=+n.dataset.v,dec=+(n.dataset.d||0),u=n.dataset.u?' '+n.dataset.u:'',f=x=>(dec?x.toFixed(dec):Math.round(x).toLocaleString())+u;
+ const id=(n._cu||0)+1;n._cu=id;if(still){n.textContent=f(v);return}const t0=performance.now(),D=1500;const step=now=>{if(n._cu!==id)return;const k=Math.min(1,(now-t0)/D),e=1-(1-k)**3;n.textContent=f(from+(v-from)*e);if(k<1)requestAnimationFrame(step)};n.textContent=f(from);requestAnimationFrame(step)}
+const statIO=new IntersectionObserver(es=>es.forEach(e=>{const el=e.target;
+ if(e.intersectionRatio>=.6){if(el.classList.contains('go'))return;el.classList.add('filling');requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('go')));setTimeout(()=>el.classList.remove('filling'),1700);el.querySelectorAll('[data-v]').forEach(n=>countUp(n,0))}
+ else if(e.intersectionRatio===0){el.classList.remove('go');el.querySelectorAll('[data-v]').forEach(n=>{n._cu=(n._cu||0)+1;const dec=+(n.dataset.d||0);n.textContent=(dec?(0).toFixed(dec):'0')+(n.dataset.u?' '+n.dataset.u:'')})}}),{threshold:[0,.6]});
+function watchStats(){document.querySelectorAll('.row,.chart,.lvl').forEach(el=>statIO.observe(el))}
+const units=[...document.querySelectorAll('main '+UNITS.split(',').join(',main '))].filter(el=>!el.parentElement.closest(UNITS));
+units.forEach(el=>el.classList.add('rv'));
+function startReveal(){units.forEach(el=>io.observe(el));watchStats()}
+
+/* ---------- interactive text: terms, lines, quick checks ---------- */
+const GL=[['ergogenic','Ergogenic','Performance-enhancing. An ergogenic aid is anything, like caffeine, that improves physical performance.'],
+['polymorphism','Polymorphism','A common variation in a DNA sequence between people, often a single swapped letter (a SNP).'],
+['genotypes?','Genotype','The pair of gene versions (alleles) a person carries, one from each parent, written like AA, AC or CC.'],
+['allele','Allele','One version of a gene. An “A allele carrier” has at least one copy of the A version.'],
+['CYP1A2','CYP1A2','Gene for the liver enzyme that does most of the work of breaking down caffeine.'],
+['HTR2A','HTR2A','Gene for the serotonin 2A receptor, involved in mood and in narrowing blood vessels.'],
+['MCT1','MCT1','Gene for monocarboxylate transporter 1, which moves lactate and pyruvate in and out of cells.'],
+['HFE','HFE','Gene that helps control how much iron the body absorbs.'],
+['hemochromatosis','Hereditary hemochromatosis','An inherited condition in which the body absorbs and stores too much iron.'],
+['lactate','Lactate','Made when muscles produce energy fast; it is cleared from the blood and reused as fuel.'],
+['VO₂peak','VO₂peak','The highest rate of oxygen use reached in an exercise test, a marker of aerobic fitness.'],
+['double[- ]blind','Double blind','Neither the participants nor the researchers know who received caffeine and who received placebo.'],
+['crossover','Crossover design','Every participant goes through each condition, so each person acts as their own comparison.'],
+['vasoconstriction','Vasoconstriction','Narrowing of blood vessels, which can raise blood pressure.'],
+['bioavailability','Bioavailability','How much of a nutrient is absorbed and actually becomes usable by the body.'],
+['C282Y','C282Y','The main HFE variant linked to iron overload.'],
+['placebo','Placebo','An inactive look-alike capsule, used so participants can’t tell whether they got the real thing.']];
+document.querySelectorAll('main section:not(#mouth)').forEach(sec=>{
+ const used=new Set();
+ const walker=document.createTreeWalker(sec,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('h2,h3,h4,button,a,.tag,.quiz,.lab,cite,.organ,.term,.refs')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+ const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+ for(const n of nodes){let node=n;
+  for(const [pat,name,def] of GL){if(used.has(name))continue;const m=new RegExp('\\b('+pat+')\\b','i').exec(node.nodeValue);if(!m)continue;
+   used.add(name);const after=node.splitText(m.index);const rest=after.splitText(m[0].length);
+   const b=document.createElement('button');b.className='term';b.type='button';b.textContent=m[0];b.dataset.n=name;b.dataset.d=def;b.setAttribute('aria-expanded','false');
+   after.replaceWith(b);node=rest;}
+ }
+});
+const pop=$('#pop');let openT=null;
+function closePop(){if(!openT)return;openT.setAttribute('aria-expanded','false');openT=null;pop.classList.remove('on')}
+function flashAt(el){const r=el.getBoundingClientRect();flashes.push({gy:r.top+scrollY+r.height/2,t:performance.now()});if(still)frame(0)}
+document.addEventListener('click',e=>{const t=e.target.closest('.term');
+ if(!t){if(!e.target.closest('#pop'))closePop();return}
+ if(openT===t){closePop();return}closePop();openT=t;t.setAttribute('aria-expanded','true');
+ pop.innerHTML='';const b=document.createElement('b');b.textContent=t.dataset.n;pop.append(b,document.createTextNode(t.dataset.d));
+ const r=t.getBoundingClientRect(),pw=Math.min(300,innerWidth-24);pop.style.maxWidth=pw+'px';
+ const left=Math.max(12,Math.min(innerWidth-pw-12,r.left+r.width/2-pw/2));const below=r.bottom+10+140<innerHeight;
+ pop.style.left=left+scrollX+'px';pop.style.top=(below?r.bottom+10:r.top-10)+scrollY+'px';
+ pop.style.transform='';pop.style.translate=below?'0 0':'0 -100%';pop.style.transformOrigin=(r.left+r.width/2-left)+'px '+(below?'0':'100%');
+ pop.classList.add('on');flashAt(t);
+});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&openT){const t=openT;closePop();t.focus()}});
+addEventListener('scroll',()=>{if(openT&&Math.abs(openT.getBoundingClientRect().top)>innerHeight)closePop()},{passive:true});
+let hovGy=-1e9;
+if(matchMedia('(hover:hover) and (pointer:fine)').matches)document.querySelectorAll('.lumen :is(p,li)').forEach(el=>{
+ el.addEventListener('pointerenter',()=>{const r=el.getBoundingClientRect();hovGy=r.top+scrollY+Math.min(r.height,30)/2;if(still)frame(0)});
+ el.addEventListener('pointerleave',()=>{hovGy=-1e9;if(still)frame(0)})});
+document.querySelectorAll('.quiz').forEach(q=>q.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ const ok=b.dataset.c==='1';q.querySelectorAll('button').forEach(x=>x.classList.remove('ok','no'));b.classList.add(ok?'ok':'no');
+ if(!ok)q.querySelector('[data-c="1"]').classList.add('ok');
+ const w=q.querySelector('.why');w.textContent=ok?q.dataset.ok:q.dataset.no;fade(w,0);flashAt(b)}));
+
+/* ---------- opening zoom: body → gut → genome → gene ---------- */
+{const ov=$('#intro'),st=[...ov.querySelectorAll('.st')],tl=ov.querySelector('.ttl'),eo='cubic-bezier(.23,1,.32,1)',eio='cubic-bezier(.77,0,.175,1)';
+ let done=true,anims=[],tm=0,t0=0,first=true;const S=1500;
+ const finish=()=>{if(done)return;done=true;clearTimeout(tm);anims.forEach(a=>a.cancel());anims=[];
+  tl.animate([{opacity:1,transform:'none'},{opacity:0,transform:still?'none':'translateY(-10px) scale(.97)'}],{duration:350,easing:eo,fill:'forwards'});
+  const a=ov.animate([{opacity:1},{opacity:0}],{duration:500,delay:150,easing:eo,fill:'forwards'});
+  a.onfinish=()=>{ov.style.display='none';a.cancel()};document.documentElement.classList.remove('intro');if(first){first=false;startReveal()}};
+ const play=()=>{done=false;t0=performance.now();ov.style.display='';document.documentElement.classList.add('intro');scrollTo(0,0);
+  tl.getAnimations().forEach(x=>x.cancel());
+  st.forEach((el,i)=>{el.getAnimations().forEach(x=>x.cancel());el.style.transformOrigin=el.dataset.f;const t=300+i*S;
+   anims.push(el.animate(still?[{opacity:0},{opacity:1}]:[{opacity:0,transform:'scale(.92)'},{opacity:1,transform:'scale(1)'}],{duration:800,delay:t,easing:eo,fill:'both'}));
+   if(i<st.length-1)anims.push(el.animate(still?[{opacity:1},{opacity:0}]:[{opacity:1,transform:'scale(1)',filter:'blur(0)'},{opacity:0,transform:'scale(1.8)',filter:'blur(2px)'}],{duration:800,delay:t+S-200,easing:eio,fill:'forwards'}));
+  });
+  tm=setTimeout(finish,300+st.length*S+700)};
+ const skip=()=>{if(!done&&performance.now()-t0>1200)finish()};
+ $('#skip').addEventListener('click',()=>finish());
+ addEventListener('keydown',e=>{if(!done&&(e.key==='Escape'||e.key==='Enter'))finish()});
+ ov.addEventListener('wheel',skip,{passive:true});ov.addEventListener('click',e=>{if(e.target.id!=='skip')skip()});ov.addEventListener('touchmove',skip,{passive:true});
+ $('#replay').addEventListener('click',play);
+ const go=()=>{if(document.visibilityState==='visible'){document.removeEventListener('visibilitychange',go);play()}};
+ if(document.visibilityState==='visible')play();else document.addEventListener('visibilitychange',go);
+}
+
+/* ---------- discussion + implications: detail on hover ---------- */
+const DEEP={dDeep:[
+['Caffeine’s effects depend on genes',['Caffeine’s ergogenic effects are not universal. CYP1A2 AA fast metabolizers improved their cycling time trial, and the benefit was greatest in those who also carried the HTR2A CC genotype (Guest et al., 2022), suggesting genetic testing could individualize caffeine dosing.','HTR2A modifies serotonin receptor activity. Because caffeine raises CNS neurotransmitters, it may increase vasoconstriction, enhance dopamine release and change receptor availability, affecting blood flow, alertness and pain processing (Guest et al., 2022).','These variants matter beyond performance: slow metabolizers (CYP1A2 AC or CC) have a higher risk of myocardial infarction, hypertension and elevated blood pressure with more caffeinated coffee (Guest et al., 2019).','Caffeine also blocks adenosine receptors, such as the A2A receptor encoded by ADORA2A, which is linked to dopamine release (Guest et al., 2019).']],
+['Lactate, potassium and fatigue',['By blocking adenosine receptors, caffeine can stimulate glycolysis and lactate production at rest and during exercise, which may impair performance (Rahimi et al., 2024).','MCT1 variants make athletes fast or slow lactate transporters. TT “fast transporters” had lower lactate, suggesting better clearance and delayed fatigue after caffeine (Rahimi et al., 2024).','The T allele may also boost the Na⁺/K⁺-ATPase pump, lowering potassium outside cells and raising it inside. Low intracellular potassium can impair contraction, speed fatigue, reduce strength, cause cramping and raise injury risk (Rahimi et al., 2024).']],
+['Iron and other nutrients',['Iron is central to energy metabolism, oxygen transport and acid-base balance, and supports ATP production in the electron transport chain (Kardasis et al., 2023).','An HFE polymorphism can cause hereditary hemochromatosis (iron overload), which brings oxidative stress, cell damage, lower strength and longer recovery (Kardasis et al., 2023; Thakkar et al., 2021).','Yet HFE risk variants were found in 41% of French elite athletes. Medium/high-risk athletes rode the 10 km trial about 8% faster with a 17% higher VO₂peak, likely from greater oxygen delivery (Thakkar et al., 2021). They should avoid iron supplements (Guest et al., 2019).','Low iron status is common in athletes and reduces oxygen-carrying capacity (Kardasis et al., 2023). TMPRSS6 GG and TF AA genotypes, involved in hepcidin regulation, raise the risk of low hemoglobin, transferrin saturation or ferritin (Guest et al., 2019).','Beyond iron: FTO AA athletes benefit most from a moderate-to-high protein diet (Guest et al., 2019), and people with lactase non-persistence may do better limiting milk (Penggalih et al., 2025).']],
+['Using genetics responsibly',['Gene-specific diets matched to an athlete’s metabolic capacity promise better energy use, body composition and output (Penggalih et al., 2025).','A multi-omics approach (genomics, transcriptomics, epigenomics, proteomics, metabolomics, metagenomics) plus wearables could show how diet and training affect health and recovery (Bedrač et al., 2024), but real-world use is held back by standardization, cost, expertise, validation and legal issues (Penggalih et al., 2025).','In high-pressure sport there is risk of misuse, inequity and exploitation, so rules on consent, genetic discrimination, data ownership, privacy and psychological impact are essential (Penggalih et al., 2025).','Genes are a line of support, not a determinant of success: they should not trump sleep, structured training, proper fuelling and recovery.']]],
+iDeep:[
+['Personalized nutrition planning',['Genetic insight may beat population-based guidelines, letting athletes optimize performance, recovery and training around their own gene-nutrient responses, so they get the maximum gain from fuelling and training.']],
+['Targeted supplementation',['Nutrigenomics can guide supplements to boost ergogenic aids while limiting harm. Slow caffeine metabolizers might explore other ergogenic aids to avoid negative health outcomes, and athletes at risk of hereditary hemochromatosis should avoid iron supplements.']],
+['Reduced trial and error',['Knowing gene-nutrient interactions up front cuts down guesswork in nutrition and training, creating time-efficient, evidence-based protocols.']],
+['Long-term health',['Personalized strategies help prevent deficiencies and toxicities, protecting the athlete’s overall wellbeing beyond the competitive season.']],
+['Commercial potential and future research',['Genetic testing services, tailored programs and products open new sport and nutrition markets.','Research and career opportunities include studying gene-nutrient interactions across diverse populations, validating gene-specific interventions, investigating long-term effects, and multi-omics approaches combining genomics, metabolomics and metagenomics.']]]};
+document.querySelectorAll('[data-deep]').forEach(grp=>{const box=document.getElementById(grp.dataset.deep),bs=[...grp.querySelectorAll('.dc')];let cur=-1;
+ const open=k=>{if(k===cur)return;cur=k;bs.forEach((b,i)=>b.setAttribute('aria-expanded',i===k));const [h,ps]=DEEP[box.id][k];
+  box.innerHTML='<h4></h4>'+(ps.length>1?'<ul>'+ps.map(()=>'<li></li>').join('')+'</ul>':'<p></p>');box.querySelector('h4').textContent=h;
+  [...box.querySelectorAll('li,p')].forEach((el,i)=>{el.textContent=ps[i]});[...box.children].forEach((c,i)=>fade(c,Math.min(i,2)));
+  box.querySelectorAll('li').forEach((li,i)=>li.animate&&li.animate([{opacity:0,transform:still?'none':'translateY(6px)'},{opacity:1,transform:'none'}],{duration:260,delay:60+i*[45,50,40,55,48][i%5],easing:'cubic-bezier(.23,1,.32,1)',fill:'backwards'}));
+  flashAt(bs[k])};
+ bs.forEach((b,i)=>{b.setAttribute('aria-expanded','false');b.addEventListener('click',()=>{open(i);requestAnimationFrame(()=>{const r=box.getBoundingClientRect();if(r.top>innerHeight*.6)box.scrollIntoView({block:'nearest',behavior:still?'auto':'smooth'})})});b.addEventListener('focus',()=>open(i));
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches){let tm;b.addEventListener('pointerenter',()=>{tm=setTimeout(()=>open(i),90)});b.addEventListener('pointerleave',()=>clearTimeout(tm))}});
+});
+/* ---------- nav progress ---------- */
+const secs=[...document.querySelectorAll('section[data-organ]')];
+const links=[...document.querySelectorAll('#navlinks a')];
+function prog(){
+ const max=document.documentElement.scrollHeight-innerHeight;const p=max>0?scrollY/max:0;
+ $('#fill').style.transform=`scaleX(${p})`;$('#bw').style.transform=`translateX(${p*100}%)`;
+ let cur=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.4)cur=i});
+ links.forEach((a,i)=>a.classList.toggle('on',i===cur));
+}
+addEventListener('scroll',prog,{passive:true});prog();
+
+/* ---------- gene buttons ---------- */
+let hot=-1;
+const gb=[...document.querySelectorAll('#genes button')];
+gb.forEach(b=>{const gi=+b.dataset.g;
+ const on=()=>{hot=gi;gb.forEach(x=>x.classList.toggle('hot',x===b));if(still)frame(0)},off=()=>{hot=-1;b.classList.remove('hot');if(still)frame(0)};
+ b.addEventListener('mouseenter',on);b.addEventListener('focus',on);b.addEventListener('mouseleave',off);b.addEventListener('blur',off);
+ b.addEventListener('click',()=>document.getElementById(b.dataset.to).scrollIntoView({behavior:still?'auto':'smooth'}));
+});
+
+/* ---------- gut walls + DNA spine ---------- */
+const gc=$('#gut'),g=gc.getContext('2d');
+const P={mouth:{n:0,w:.18,a:16,f:.004,r:0,v:0,hs:0},esophagus:{n:1,w:.9,a:5,f:.009,r:.35,v:0,hs:0},stomach:{n:0,w:.38,a:26,f:.0028,r:1,v:0,hs:0},small:{n:0,w:.62,a:12,f:.005,r:0,v:1,hs:0},large:{n:0,w:.48,a:10,f:.004,r:0,v:0,hs:1},exit:{n:0,w:.25,a:6,f:.004,r:0,v:0,hs:0}};
+const STEP=24,GENES=['CYP1A2','HTR2A','MCT1','HFE'];
+let W,Hh,tops=[],anchors=[],marks=[],geneGy=[],unzip=1e9;
+const docTop=el=>el.getBoundingClientRect().top+scrollY;
+const snap=y=>Math.round(y/STEP)*STEP;
+function gsize(){const d=devicePixelRatio||1;W=innerWidth;Hh=innerHeight;gc.width=W*d;gc.height=Hh*d;g.setTransform(d,0,0,d,0,0);
+ tops=secs.map(s=>({y:docTop(s),p:P[s.dataset.organ]}));
+ anchors=secs.map(s=>{const hx=s.querySelector('.hx');let x=W/2,r=Math.min(100,W*.17);
+  if(hx&&hx.offsetWidth&&W>=1100){const b=hx.getBoundingClientRect();x=b.left+b.width/2;r=Math.min(115,b.width*.3)}
+  else if(s.id==='mouth')r=Math.min(110,W*.24);
+  return {y:docTop(s),x,r}});
+ const hb=$('#heroHx').getBoundingClientRect(),ht=hb.top+scrollY;
+ geneGy=[.2,.4,.6,.8].map(f=>snap(ht+hb.height*f));
+ marks=[['duodenum','Study 1 · CYP1A2 + HTR2A'],['jejunum','Study 2 · MCT1'],['ileum','Study 3 · HFE'],['stomach','Nutrigenomics'],['colon','Genes shape the response']].map(([id,l])=>({gy:snap(docTop(document.querySelector('#'+id+' h2'))+24),l}));
+ unzip=docTop($('#exit'))+120;
+ {const e=$('#esophagus');eso={y:docTop(e),h:e.offsetHeight};esoEls=[...e.querySelectorAll('.lumen :is(.organ,h2,h3,.lead,p,li,blockquote,.pair>div,.toc a)')].filter(el=>!el.parentElement.closest('li,.pair>div,blockquote')).map(el=>{const r=el.getBoundingClientRect();return{el,gy:r.top+scrollY+r.height/2,v:''}})}
+}
+const lerp=(a,b,t)=>a+(b-a)*t,sm=t=>t*t*(3-2*t),cl=t=>Math.max(0,Math.min(1,t));
+function param(gy){let i=0;for(let k=0;k<tops.length;k++)if(tops[k].y<=gy)i=k;
+ const c=tops[i].p;if(!i)return c;const pr=tops[i-1].p;const t=sm(Math.min(1,(gy-tops[i].y+200)/400));
+ const o={};for(const k in c)o[k]=lerp(pr[k],c[k],gy<tops[i].y-200?0:t);return o}
+function spineAt(gy){const a=anchors;let i=0;for(let k=0;k<a.length;k++)if(a[k].y<=gy+260)i=k;
+ if(!i)return a[0];const t=sm(cl((gy-(a[i].y-260))/520));return{x:lerp(a[i-1].x,a[i].x,t),r:lerp(a[i-1].r,a[i].r,t)}}
+const floaters=Array.from({length:4},()=>({x:Math.random(),y:Math.random()*1.2,len:90+Math.random()*80,rot:Math.random()*6,sp:.008+Math.random()*.01,tilt:(Math.random()-.5)*.9,boost:0}));
+let px=-999,py=-999;addEventListener('pointermove',e=>{px=e.clientX;py=e.clientY;if(still)frame(0)},{passive:true});
+function pill(txt,x,y,col,bold){g.font=(bold?'700 16px':'600 14px')+' Outfit,sans-serif';const w=g.measureText(txt).width+22;
+ x=Math.max(w/2+6,Math.min(W-w/2-6,x));g.fillStyle='rgba(0,0,0,.9)';g.strokeStyle=col;g.lineWidth=1.5;
+ g.beginPath();g.roundRect(x-w/2,y-15,w,30,15);g.fill();g.stroke();g.fillStyle=col;g.textAlign='center';g.fillText(txt,x,y+5);g.textAlign='left'}
+function drawSpine(t){
+ const rot=t*.45+scrollY*.005,rs=[];
+ for(let gy=snap(scrollY-60);gy<scrollY+Hh+60;gy+=STEP){const s=spineAt(gy),a=gy*.018+rot,u=cl((gy-unzip)/600),R=s.r*(1+u*.9),sn=Math.sin(a);
+  rs.push({gy,y:gy-scrollY,x1:s.x+sn*R,x2:s.x-sn*R,z:Math.cos(a),u,i:gy/STEP})}
+ const strand=(k,front)=>{g.lineCap='round';for(let j=1;j<rs.length;j++){const p=rs[j-1],q=rs[j],z=k?-q.z:q.z;if((z>=0)!==front)continue;
+  g.beginPath();g.moveTo(k?p.x2:p.x1,p.y);g.lineTo(k?q.x2:q.x1,q.y);g.strokeStyle=k?'#b9a2ff':'#8fd3ff';g.globalAlpha=front?.95:.32;g.lineWidth=front?8:5;g.stroke()}g.globalAlpha=1};
+ strand(0,false);strand(1,false);
+ const labels=[];
+ for(const r of rs){const b=seq[((r.i%seq.length)+seq.length)%seq.length],m=(r.x1+r.x2)/2,half=Math.abs(r.x1-r.x2)/2,gap=r.u*half*.8,dx=Math.sign(r.x2-r.x1)||1;
+  const near=Math.abs(py-r.y)<STEP/2&&Math.abs(px-m)<half+30,gi=geneGy.indexOf(r.gy),isHot=gi>=0&&gi===hot,mk=marks.find(k=>k.gy===r.gy);
+  const fl=flashes.find(f=>Math.abs(f.gy-r.gy)<STEP&&performance.now()-f.t<700),hv=Math.abs(hovGy-r.gy)<STEP*.75,glow=isHot||mk||gi>=0||near||fl||hv;
+  g.globalAlpha=glow?1:.45+.45*Math.abs(r.z);g.lineWidth=glow?7:5;if(isHot||near||fl||hv){g.shadowColor='#ffd166';g.shadowBlur=fl?22*(1-(performance.now()-fl.t)/700):18}
+  g.strokeStyle=isHot?'#ffd166':BASE[b];g.beginPath();g.moveTo(r.x1,r.y);g.lineTo(m-dx*gap,r.y);g.stroke();
+  g.strokeStyle=isHot?'#ffd166':BASE[comp[b]];g.beginPath();g.moveTo(m+dx*gap,r.y);g.lineTo(r.x2,r.y);g.stroke();
+  g.shadowBlur=0;g.globalAlpha=1;
+  if(near)labels.push([b+' = '+comp[b]+'  base pair',m,r.y-26,'#fde9e7',0]);
+  else if(gi>=0)labels.push([GENES[gi],m,r.y,isHot?'#ffd166':'#8fd3ff',isHot]);
+  else if(mk)labels.push([mk.l,m,r.y,'#ffd166',1]);}
+ strand(0,true);strand(1,true);
+ for(const r of rs){for(const [x,z,c] of [[r.x1,r.z,'#8fd3ff'],[r.x2,-r.z,'#b9a2ff']]){g.globalAlpha=z>0?1:.4;g.fillStyle=c;g.beginPath();g.arc(x,r.y,4.5+z*2.5,0,7);g.fill()}}
+ g.globalAlpha=1;labels.forEach(l=>pill(...l));while(flashes.length&&performance.now()-flashes[0].t>800)flashes.shift();
+}
+let eso={y:0,h:1},esoEls=[];
+let swT=-1;
+function squeeze(gy,t){if(still)return 0;if(swT<0){if(scrollY+Hh*.7>eso.y&&scrollY<eso.y+eso.h)swT=t;else return 0}
+ const ry=eso.y-150+(t-swT)*650;if(ry>eso.y+eso.h+300)return 0;return Math.exp(-((gy-ry)**2)/(2*130*130))}
+function squeezeText(t){if(still||!esoEls.length)return;if(scrollY>eso.y+eso.h||scrollY+Hh<eso.y)return;
+ for(const o of esoEls){const q=Math.min(1,squeeze(o.gy,t));const v=q<.02?'':(1-.14*q).toFixed(3)+' '+(1+.05*q).toFixed(3);if(v!==o.v){o.el.style.scale=v;o.v=v}}}
+function wallX(gy,t,gut,side){const p=param(gy);
+ let base=Math.max(14,gut*p.w)+ (gut>40?10:0);
+ if(p.n>0){const L=W<700?W/2-30:Math.min(W/2-14,430);base=lerp(base,W/2-L,p.n);
+  const sq=squeeze(gy,t);
+  base+=p.n*sq*(W<700?24:70)}
+ let x=base+p.a*Math.sin(gy*p.f-t*1.4+side*1.3);
+ x+=p.r*5*Math.sin(gy*.05+side);
+ x+=p.hs*26*Math.abs(Math.sin(gy*.006-t*.5+side));
+ return {x,p};}
+function drawWalls(t){
+ const gut=Math.max(0,(W-Math.min(W,1160))/2+(W>1300?30:0));
+ for(const side of [0,1]){
+  const pts=[];for(let y=-20;y<=Hh+20;y+=8){const gy=y+scrollY;const r=wallX(gy,t,gut,side);pts.push([r.x,y,r.p,gy])}
+  const X=x=>side?W-x:x;
+  const maxx=Math.max(...pts.map(p=>p[0]))+30;
+  const gr=g.createLinearGradient(X(0),0,X(maxx),0);
+  gr.addColorStop(0,'#14020a');gr.addColorStop(.55,'#7a1a2c');gr.addColorStop(.85,'#c4404f');gr.addColorStop(1,'#f07b86');
+  g.beginPath();g.moveTo(X(0),-20);pts.forEach(p=>g.lineTo(X(p[0]),p[1]));g.lineTo(X(0),Hh+20);g.closePath();g.fillStyle=gr;g.fill();
+  g.beginPath();pts.forEach((p,i)=>i?g.lineTo(X(p[0]),p[1]):g.moveTo(X(p[0]),p[1]));g.strokeStyle='rgba(255,170,178,.75)';g.lineWidth=2.5;g.stroke();
+  // inner fold lines
+  g.strokeStyle='rgba(20,2,10,.35)';g.lineWidth=2;
+  for(const off of [.35,.65]){g.beginPath();pts.forEach((p,i)=>{const x=X(p[0]*off+Math.sin(p[3]*.02+off*9)*4);i?g.lineTo(x,p[1]):g.moveTo(x,p[1])});g.stroke()}
+  // villi in small intestine
+  for(let y0=-(scrollY%16);y0<Hh+16;y0+=16){const gy=y0+scrollY;const r=wallX(gy,t,gut,side);if(r.p.v<.05)continue;
+   const L=(14+6*Math.sin(gy*.13))*r.p.v,sw=Math.sin(t*2+gy*.04)*4;
+   const x0=X(r.x-2),x1=X(r.x+L),dir=side?-1:1;
+   g.beginPath();g.moveTo(x0,y0-4);g.quadraticCurveTo(x1,y0-4+sw,x1,y0+sw);g.quadraticCurveTo(x1,y0+4+sw,x0,y0+4);
+   g.fillStyle='#e4606d';g.fill();g.beginPath();g.arc(x1-dir*2,y0+sw,3,0,7);g.fillStyle='#ffb3ba';g.fill();}
+ }
+}
+function drawFloat(f,t){
+ const y=((f.y-scrollY/Hh*.35)%1.3+1.3)%1.3*Hh-0.15*Hh, x=f.x*W;
+ const d=Math.hypot(px-x,py-y);if(d<f.len*.8)f.boost=Math.min(f.boost+.02,.25);f.boost*=.97;
+ f.rot+=f.sp+f.boost;
+ const n=14,R=16,ca=Math.cos(f.tilt),sa=Math.sin(f.tilt);
+ g.save();g.translate(x,y);g.rotate(f.tilt);g.globalAlpha=.25+f.boost;
+ for(let i=0;i<n;i++){const yy=-f.len/2+f.len*i/(n-1),a=i*.6+f.rot,x1=Math.sin(a)*R,x2=-x1,b=seq[(i+Math.floor(f.x*20))%seq.length];
+  g.strokeStyle=BASE[b];g.lineWidth=2.5;g.beginPath();g.moveTo(x1,yy);g.lineTo(x2,yy);g.stroke();
+  g.fillStyle='#8fd3ff';g.beginPath();g.arc(x1,yy,2.6+Math.cos(a),0,7);g.fill();
+  g.fillStyle='#b9a2ff';g.beginPath();g.arc(x2,yy,2.6-Math.cos(a),0,7);g.fill();}
+ g.restore();g.globalAlpha=1;
+}
+function frame(ms){const t=ms/1000;
+ g.clearRect(0,0,W,Hh);
+ const lg=g.createRadialGradient(W/2,Hh*.45,40,W/2,Hh*.5,Math.max(W,Hh)*.7);lg.addColorStop(0,'#000');lg.addColorStop(1,'#000');g.fillStyle=lg;g.fillRect(0,0,W,Hh);
+ floaters.forEach(f=>drawFloat(f,t));
+ drawSpine(t);
+ drawWalls(t);
+ squeezeText(t);
+ if(!still)requestAnimationFrame(frame);
+}
+const ro=new ResizeObserver(()=>{gsize();if(still)frame(0)});ro.observe(document.body);
+gsize();
+if(still){frame(0);addEventListener('scroll',()=>frame(0),{passive:true})}
+else requestAnimationFrame(frame);
+}
+
+</script>
+</body>
+</html>
