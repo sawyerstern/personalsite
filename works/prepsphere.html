@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PrepSphere: a reusable, zero-waste injection prep device</title>
+<meta name="description" content="PrepSphere is a concept, built for at-home peptide injections, for a reusable, palm-sized sphere that replaces single-use alcohol prep pads, prepping the injection site and the vial stopper in one metered cycle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* PrepSphere project page. Self-contained: one file, no build step.
+   Every class is scoped under .ps so the styles can sit inside another page. */
+.ps{
+  --accent:#0a8f8a;
+  --accent-soft:#e6f4f3;
+  --ink:#0f1a1f;
+  --body:#3d4b52;
+  --mute:#6b7a81;
+  --line:#e4eaec;
+  --bg:#ffffff;
+  --bg-alt:#f6f9fa;
+  --radius:18px;
+  --ease:cubic-bezier(.23,1,.32,1);
+  color-scheme:light;
+  background:var(--bg);color:var(--body);
+  font:17px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+html,body{margin:0;background:#fff}
+.ps *,.ps *::before,.ps *::after{box-sizing:border-box}
+.ps h1,.ps h2,.ps h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;color:var(--ink);letter-spacing:-.02em;margin:0}
+.ps h1{font-size:clamp(40px,6.4vw,76px);line-height:1.02;font-weight:700}
+.ps h2{font-size:clamp(30px,3.8vw,46px);line-height:1.08;font-weight:600}
+.ps h3{font-size:20px;line-height:1.3;font-weight:600}
+.ps p{margin:0 0 1em}
+.ps a{color:var(--accent);text-underline-offset:3px}
+.ps a:focus-visible,.ps button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.ps .wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+.ps section{padding:clamp(80px,11vw,140px) 0}
+.ps section.alt{background:var(--bg-alt)}
+.ps .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:20px}
+.ps .eyebrow::before{content:"";width:22px;height:2px;background:var(--accent);border-radius:2px}
+.ps .lede{font-size:clamp(18px,1.6vw,21px);color:var(--body);max-width:640px}
+.ps .head{max-width:720px;margin-bottom:56px}
+
+/* nav */
+.ps .bar{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.86);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.ps .bar .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:20px}
+.ps .brand{display:flex;align-items:center;gap:10px;font:600 17px "Inter Tight",Inter,sans-serif;color:var(--ink);text-decoration:none}
+.ps .brand i{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 18%,var(--accent) 60%);display:block}
+.ps .bar nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.ps .bar nav::-webkit-scrollbar{display:none}
+.ps .bar nav a{flex:none;color:var(--mute);text-decoration:none;font-size:14px;font-weight:500;padding:8px 12px;border-radius:99px;transition:color .2s,background-color .2s}
+.ps .bar nav a:hover,.ps .bar nav a.on{color:var(--ink);background:var(--bg-alt)}
+
+/* hero */
+.ps .hero{padding:clamp(56px,8vw,110px) 0 clamp(72px,9vw,120px)}
+.ps .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.ps .tag{display:inline-block;font-size:13px;font-weight:500;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:6px 14px;margin-bottom:28px}
+.ps .tag b{color:var(--accent);font-weight:600}
+.ps .hero h1 em{font-style:normal;color:var(--accent)}
+.ps .hero .lede{margin:28px 0 36px}
+.ps .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.ps .btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:99px;font-weight:600;font-size:15px;text-decoration:none;transition:transform .16s var(--ease),background-color .2s,border-color .2s}
+.ps .btn:active{transform:scale(.97)}
+.ps .btn.primary{background:var(--accent);color:#fff}
+.ps .btn.primary:hover{background:#077a76}
+.ps .btn.ghost{border:1px solid var(--line);color:var(--ink)}
+.ps .btn.ghost:hover{border-color:var(--ink)}
+.ps .meta{display:flex;flex-wrap:wrap;gap:28px;margin-top:48px;padding-top:28px;border-top:1px solid var(--line);font-size:14px}
+.ps .meta div span{display:block;color:var(--mute);font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}
+.ps .meta div b{color:var(--ink);font-weight:600}
+.ps .device{position:relative;aspect-ratio:1;max-width:480px;justify-self:center;width:100%}
+.ps .device svg{width:100%;height:100%;overflow:visible}
+.ps .puff{transform-origin:240px 330px;animation:puff 4.2s var(--ease) infinite}
+@keyframes puff{0%,30%{opacity:0;transform:scale(.6)}45%{opacity:.9}75%,100%{opacity:0;transform:scale(1.25)}}
+.ps .ring{animation:ring 4.2s ease-in-out infinite}
+@keyframes ring{0%,28%{stroke-dashoffset:300}50%,100%{stroke-dashoffset:0}}
+
+/* problem */
+.ps .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.ps .stat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:32px 28px}
+.ps .stat b{display:block;font:600 clamp(38px,4.4vw,54px)/1 "Inter Tight",Inter,sans-serif;color:var(--ink);letter-spacing:-.03em;margin-bottom:14px}
+.ps .stat b small{font-size:.5em;color:var(--accent);margin-left:4px}
+.ps .stat p{margin:0;font-size:15px}
+.ps .anatomy{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
+.ps .anatomy div{padding:28px 28px 0 0}
+.ps .anatomy div+div{padding-left:28px;border-left:1px solid var(--line)}
+.ps .anatomy h3{font-size:17px;margin-bottom:8px}
+.ps .anatomy p{font-size:15px;margin:0}
+.ps .note{font-size:13px;color:var(--mute);margin-top:32px;max-width:760px}
+
+
+/* who */
+.ps .who{display:grid;grid-template-columns:1.2fr 1fr;gap:24px}
+.ps .who article{border:1px solid var(--line);border-radius:var(--radius);padding:32px;background:#fff}
+.ps .who article.primary{border-color:var(--accent);box-shadow:0 24px 60px -36px rgba(10,143,138,.45)}
+.ps .who .pill{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);background:var(--bg-alt);border-radius:99px;padding:5px 12px;margin-bottom:18px}
+.ps .who .primary .pill{color:#fff;background:var(--accent)}
+.ps .who h3{font-size:24px;margin-bottom:12px}
+.ps .who p{font-size:15px}
+.ps .who ul{list-style:none;margin:20px 0 0;padding:0;font-size:15px}
+.ps .who li{padding:10px 0 10px 28px;border-top:1px solid var(--line);position:relative;color:var(--ink)}
+.ps .who li::before{content:"";position:absolute;left:4px;top:17px;width:10px;height:6px;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg)}
+
+/* steps */
+.ps .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;counter-reset:s}
+.ps .step{position:relative;border:1px solid var(--line);border-radius:var(--radius);padding:28px;background:#fff;transition:border-color .2s,transform .25s var(--ease)}
+.ps .step:hover{border-color:var(--accent);transform:translateY(-3px)}
+.ps .step .fig{height:150px;display:grid;place-items:center;background:var(--bg-alt);border-radius:12px;margin-bottom:24px}
+.ps .step .fig svg{height:118px;width:auto}
+.ps .step .n{counter-increment:s;font:600 13px Inter,sans-serif;color:var(--accent);letter-spacing:.1em;margin-bottom:10px;display:block}
+.ps .step .n::before{content:"STEP 0" counter(s)}
+.ps .step h3{margin-bottom:10px}
+.ps .step p{font-size:15px;margin:0}
+.ps .cycle{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px 28px;font-size:14px;color:var(--mute)}
+.ps .cycle span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:8px;vertical-align:middle}
+
+/* AI layer */
+.ps .ai{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.ps .feats{display:grid;gap:0}
+.ps .feat{display:grid;grid-template-columns:44px 1fr;gap:18px;padding:24px 0;border-top:1px solid var(--line)}
+.ps .feat:last-child{border-bottom:1px solid var(--line)}
+.ps .feat .ic{width:44px;height:44px;border-radius:12px;background:var(--accent-soft);display:grid;place-items:center}
+.ps .feat .ic svg{width:22px;height:22px;stroke:var(--accent);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ps .feat h3{font-size:18px;margin-bottom:6px}
+.ps .feat p{font-size:15px;margin:0}
+.ps .dash{position:sticky;top:96px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:0 24px 60px -30px rgba(15,26,31,.22)}
+.ps .dash header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:22px}
+.ps .dash header b{color:var(--ink);font:600 16px "Inter Tight",Inter,sans-serif}
+.ps .dash header span{font-size:12px;color:var(--mute)}
+.ps .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:22px}
+.ps .kpi{background:var(--bg-alt);border-radius:12px;padding:14px}
+.ps .kpi span{display:block;font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.ps .kpi b{font:600 24px/1.2 "Inter Tight",Inter,sans-serif;color:var(--ink)}
+.ps .kpi b.acc{color:var(--accent)}
+.ps .dash h4{margin:0 0 10px;font-size:12px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.ps .sites{display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:center;margin-bottom:22px}
+.ps .sites svg{width:120px;height:auto}
+.ps .sites ul{list-style:none;margin:0;padding:0;font-size:13px}
+.ps .sites li{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--line)}
+.ps .sites li b{color:var(--ink);font-weight:600}
+.ps .sites li .due{color:var(--accent);font-weight:600}
+.ps .bars{display:flex;align-items:flex-end;gap:6px;height:70px}
+.ps .bars i{flex:1;background:var(--accent-soft);border-radius:4px 4px 0 0;position:relative}
+.ps .bars i.on{background:var(--accent)}
+.ps .dash .foot{font-size:12px;color:var(--mute);margin-top:10px;display:flex;justify-content:space-between}
+.ps .mock{font-size:11px;color:var(--mute);text-align:center;margin-top:14px}
+
+/* prior art */
+.ps .prior{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.ps .patent{border:1px solid var(--line);border-radius:var(--radius);padding:28px;background:#fff}
+.ps .patent .pn{font:600 13px Inter,sans-serif;letter-spacing:.08em;color:var(--mute);text-transform:uppercase}
+.ps .patent h3{margin:8px 0 14px}
+.ps .patent dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;font-size:14px;margin:0 0 18px}
+.ps .patent dt{color:var(--mute)}
+.ps .patent dd{margin:0;color:var(--ink)}
+.ps .patent p{font-size:15px;margin:0}
+.ps table{width:100%;border-collapse:collapse;font-size:15px}
+.ps th,.ps td{text-align:left;padding:16px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.ps thead th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.ps tbody th{font-weight:600;color:var(--ink);width:26%}
+.ps td.us{color:var(--ink);background:var(--accent-soft)}
+.ps thead th.us{color:var(--accent)}
+.ps .tablewrap{overflow-x:auto;border-radius:var(--radius);border:1px solid var(--line);background:#fff}
+.ps .tablewrap table tr:last-child>*{border-bottom:0}
+
+/* questions */
+.ps .qs{display:grid;grid-template-columns:repeat(2,1fr);gap:0 56px}
+.ps details{border-top:1px solid var(--line)}
+.ps .qs details:nth-last-child(-n+2){border-bottom:1px solid var(--line)}
+.ps summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:44px 1fr 24px;gap:12px;align-items:start;padding:24px 0;color:var(--ink);font:600 18px/1.4 "Inter Tight",Inter,sans-serif}
+.ps summary::-webkit-details-marker{display:none}
+.ps summary .k{font:600 13px/1.9 Inter,sans-serif;color:var(--accent)}
+.ps summary .pl{width:24px;height:24px;position:relative;margin-top:2px}
+.ps summary .pl::before,.ps summary .pl::after{content:"";position:absolute;left:5px;right:5px;top:11px;height:2px;background:var(--mute);border-radius:2px;transition:transform .25s var(--ease)}
+.ps summary .pl::after{transform:rotate(90deg)}
+.ps details[open] summary .pl::after{transform:rotate(0)}
+.ps details .a{padding:0 36px 24px 56px;font-size:15px}
+.ps details .a p{margin:0}
+.ps details .a small{display:block;margin-top:8px;color:var(--mute);font-size:13px}
+
+/* close */
+.ps .closer{text-align:center}
+.ps .closer h2{max-width:780px;margin:0 auto 20px}
+.ps .closer .lede{margin:0 auto 36px}
+.ps .closer .ctas{justify-content:center}
+.ps footer{border-top:1px solid var(--line);padding:32px 0;font-size:13px;color:var(--mute)}
+.ps footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+
+/* reveal */
+.ps .rv{opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.ps .rv.in{opacity:1;transform:none}
+
+@media (max-width:960px){
+  .ps .hero .wrap,.ps .ai,.ps .prior{grid-template-columns:1fr;gap:40px}
+  .ps .device{max-width:360px;order:-1}
+  .ps .steps,.ps .who{grid-template-columns:1fr}
+  .ps .dash{position:static}
+  .ps .qs{grid-template-columns:1fr}
+  .ps .qs details:nth-last-child(2){border-bottom:0}
+}
+@media (max-width:720px){
+  .ps{font-size:16px}
+  .ps .wrap{padding:0 20px}
+  .ps .stats,.ps .anatomy{grid-template-columns:1fr}
+  .ps .anatomy div,.ps .anatomy div+div{padding:24px 0 0;border-left:0}
+  .ps .bar nav a:not(.keep){display:none}
+  .ps .kpis{grid-template-columns:1fr 1fr 1fr}
+  .ps .kpi b{font-size:19px}
+  .ps details .a{padding:0 0 24px 56px}
+  .ps th,.ps td{padding:14px 12px;font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  .ps *{animation:none!important;transition:none!important}
+  .ps .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="ps">
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top"><i aria-hidden="true"></i>PrepSphere</a>
+    <nav aria-label="Sections">
+      <a href="#problem">Problem</a>
+      <a href="#who">Who it's for</a>
+      <a href="#how">How it works</a>
+      <a href="#ai">AI layer</a>
+      <a href="#prior-art">Prior art</a>
+      <a class="keep" href="#questions">Open questions</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="tag"><b>Concept</b> · At-home peptide injections · Health tech</span>
+      <h1>One press. Site and vial prepped. <em>Zero wipes.</em></h1>
+      <p class="lede">Built for the peptide boom: millions of people now inject GLP-1s and other peptides at home, often from multi-dose vials. PrepSphere is a reusable, palm-sized sphere that replaces their single-use alcohol prep pads. A soft dome seals against the skin, the vial docks on top, and one metered puff of disinfectant preps both in a single cycle.</p>
+      <div class="ctas">
+        <a class="btn primary" href="#how">See how it works</a>
+        <a class="btn ghost" href="#questions">Open questions</a>
+      </div>
+      <div class="meta">
+        <div><span>Stage</span><b>Concept and research</b></div>
+        <div><span>Role</span><b>Concept, market and IP framing</b></div>
+        <div><span>Context</span><b>MS Biotechnology and Entrepreneurship, Yeshiva University</b></div>
+      </div>
+    </div>
+
+    <div class="device" aria-hidden="true">
+      <svg viewBox="0 0 480 480">
+        <defs>
+          <radialGradient id="psBody" cx="38%" cy="32%" r="75%">
+            <stop offset="0" stop-color="#ffffff"/>
+            <stop offset=".55" stop-color="#eef3f4"/>
+            <stop offset="1" stop-color="#cfdade"/>
+          </radialGradient>
+          <linearGradient id="psVial" x1="0" x2="1">
+            <stop offset="0" stop-color="#dfeff0"/>
+            <stop offset=".5" stop-color="#ffffff"/>
+            <stop offset="1" stop-color="#d4e6e7"/>
+          </linearGradient>
+          <radialGradient id="psGas" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#0a8f8a" stop-opacity=".35"/>
+            <stop offset="1" stop-color="#0a8f8a" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <!-- skin -->
+        <path d="M30 412 Q240 384 450 412 L450 480 L30 480Z" fill="#f6f9fa"/>
+        <path d="M30 412 Q240 384 450 412" fill="none" stroke="#e4eaec" stroke-width="2"/>
+        <!-- gas -->
+        <ellipse class="puff" cx="240" cy="372" rx="120" ry="40" fill="url(#psGas)"/>
+        <!-- sphere -->
+        <circle cx="240" cy="262" r="140" fill="url(#psBody)" stroke="#d6e0e3" stroke-width="1.5"/>
+        <!-- dome skirt -->
+        <path d="M150 368 Q240 420 330 368 L318 392 Q240 424 162 392Z" fill="#0a8f8a" opacity=".16"/>
+        <path d="M150 368 Q240 420 330 368" fill="none" stroke="#0a8f8a" stroke-width="3" stroke-linecap="round"/>
+        <!-- status ring -->
+        <circle cx="240" cy="262" r="112" fill="none" stroke="#e4eaec" stroke-width="3"/>
+        <circle class="ring" cx="240" cy="262" r="112" fill="none" stroke="#0a8f8a" stroke-width="3" stroke-linecap="round" stroke-dasharray="300 704" stroke-dashoffset="300" transform="rotate(-90 240 262)"/>
+        <!-- button -->
+        <circle cx="240" cy="262" r="30" fill="#fff" stroke="#d6e0e3"/>
+        <circle cx="240" cy="262" r="9" fill="#0a8f8a"/>
+        <!-- dock -->
+        <ellipse cx="240" cy="128" rx="40" ry="10" fill="#cfdade"/>
+        <!-- vial -->
+        <rect x="216" y="38" width="48" height="74" rx="8" fill="url(#psVial)" stroke="#c4d3d7"/>
+        <rect x="222" y="62" width="36" height="40" rx="4" fill="#0a8f8a" opacity=".12"/>
+        <rect x="210" y="110" width="60" height="18" rx="4" fill="#9fb2b8"/>
+        <!-- highlight -->
+        <ellipse cx="190" cy="196" rx="40" ry="24" fill="#fff" opacity=".7" transform="rotate(-28 190 196)"/>
+        <!-- labels -->
+        <g font-family="Inter,sans-serif" font-size="13" fill="#6b7a81">
+          <line x1="268" y1="76" x2="336" y2="76" stroke="#c4d3d7"/><text x="342" y="80">Vial docks on top</text>
+          <line x1="270" y1="262" x2="400" y2="262" stroke="#c4d3d7"/><text x="406" y="258">One</text><text x="406" y="274">press</text>
+          <line x1="150" y1="378" x2="70" y2="352" stroke="#c4d3d7"/><text x="10" y="344">Soft dome</text><text x="10" y="360">seals to skin</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section id="problem" class="alt">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="eyebrow">The problem</span>
+      <h2>The smallest item in the injection kit has the biggest waste footprint.</h2>
+      <p class="lede" style="margin-top:20px">Almost every injection starts with the same ritual: tear a foil sachet, wipe the vial stopper, tear another, wipe the skin, throw both away. Peptide therapies have moved that ritual out of the clinic and onto kitchen tables, daily or weekly, with no one checking technique and no record of where the last dose went.</p>
+    </div>
+    <div class="stats">
+      <div class="stat rv"><b>10B+<small>/yr</small></b><p>Single-use alcohol prep pads thrown away worldwide each year: tens of billions, by order-of-magnitude estimate from global injection volumes.</p></div>
+      <div class="stat rv"><b>2<small>pads</small></b><p>Used per injection from a vial in typical self-injection technique: one for the stopper, one for the skin.</p></div>
+      <div class="stat rv"><b>1:1</b><p>One sealed sachet per pad, made of bonded paper, foil and plastic layers that standard kerbside recycling doesn't accept.</p></div>
+    </div>
+    <div class="anatomy">
+      <div class="rv"><h3>Non-recyclable packaging</h3><p>Every pad comes in its own laminated foil pouch. The layers can't be separated, so the pouch goes to landfill or incineration.</p></div>
+      <div class="rv"><h3>Inconsistent technique</h3><p>How long and how hard someone wipes, and whether they wait for the alcohol to dry, varies from person to person and from day to day.</p></div>
+      <div class="rv"><h3>Nothing is recorded</h3><p>A wipe leaves no data. At home, there's no record of which site was used, when, or whether prep happened at all, so sites get reused and doses get missed.</p></div>
+    </div>
+    <p class="note">Volume figures are working estimates for this concept, not audited market data. Sizing the real number by therapy area is one of the open research questions below.</p>
+  </div>
+</section>
+
+<!-- WHO IT'S FOR -->
+<section id="who">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="eyebrow">Who it's for</span>
+      <h2>Made for the kitchen table first. Ready for the clinic too.</h2>
+    </div>
+    <div class="who">
+      <article class="rv primary">
+        <span class="pill">Primary market</span>
+        <h3>At-home peptide self-injectors</h3>
+        <p>GLP-1s for weight and metabolic health, and a fast-growing range of other peptide therapies, are increasingly prescribed through telehealth and injected at home, many from multi-dose vials. That means a stopper and a skin site to prep for every dose, and injection sites to rotate week after week with nobody keeping track.</p>
+        <ul>
+          <li>Preps vial and skin in one press, with consistent technique every time</li>
+          <li>Logs each injection site and suggests the next one</li>
+          <li>Shares an adherence record with the prescriber, if the patient opts in</li>
+        </ul>
+      </article>
+      <article class="rv">
+        <span class="pill">Second market</span>
+        <h3>Clinics and infusion centres</h3>
+        <p>Weight-loss clinics, med spas, fertility practices and vaccination sites give many injections a day. For them PrepSphere is about throughput, consistency and waste.</p>
+        <ul>
+          <li>Standardised, verified prep across staff</li>
+          <li>A cycle log for audit and quality reviews</li>
+          <li>Waste and carbon numbers for sustainability reporting</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how" class="alt">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="eyebrow">How it works</span>
+      <h2>Three steps, one cycle, both surfaces.</h2>
+    </div>
+    <div class="steps">
+      <article class="step rv">
+        <div class="fig" aria-hidden="true">
+          <svg viewBox="0 0 160 120"><path d="M10 104 Q80 92 150 104" fill="none" stroke="#c4d3d7" stroke-width="2"/><circle cx="80" cy="62" r="34" fill="#fff" stroke="#c4d3d7" stroke-width="1.5"/><path d="M58 90 Q80 104 102 90" fill="none" stroke="#0a8f8a" stroke-width="3" stroke-linecap="round"/><path d="M80 12 v12 M72 18 l8 8 8-8" stroke="#0a8f8a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <span class="n"></span>
+        <h3>Seal</h3>
+        <p>Place the sphere on the injection site. The soft silicone dome conforms to the skin and forms a closed chamber, so the disinfectant goes where it's needed and nowhere else.</p>
+      </article>
+      <article class="step rv">
+        <div class="fig" aria-hidden="true">
+          <svg viewBox="0 0 160 120"><path d="M10 104 Q80 92 150 104" fill="none" stroke="#c4d3d7" stroke-width="2"/><circle cx="80" cy="66" r="30" fill="#fff" stroke="#c4d3d7" stroke-width="1.5"/><path d="M60 90 Q80 102 100 90" fill="none" stroke="#0a8f8a" stroke-width="3" stroke-linecap="round"/><rect x="68" y="6" width="24" height="24" rx="4" fill="#fff" stroke="#0a8f8a" stroke-width="1.5"/><rect x="65" y="28" width="30" height="8" rx="2" fill="#0a8f8a" opacity=".5"/></svg>
+        </div>
+        <span class="n"></span>
+        <h3>Dock</h3>
+        <p>Seat the medication vial, stopper down, in the port on top. A second seal closes around the stopper, so one cycle reaches both the skin and the vial.</p>
+      </article>
+      <article class="step rv">
+        <div class="fig" aria-hidden="true">
+          <svg viewBox="0 0 160 120"><path d="M10 104 Q80 92 150 104" fill="none" stroke="#c4d3d7" stroke-width="2"/><ellipse cx="80" cy="98" rx="44" ry="10" fill="#0a8f8a" opacity=".18"/><circle cx="80" cy="66" r="30" fill="#fff" stroke="#c4d3d7" stroke-width="1.5"/><circle cx="80" cy="66" r="10" fill="#0a8f8a"/><circle cx="80" cy="66" r="22" fill="none" stroke="#0a8f8a" stroke-width="2" stroke-dasharray="4 5"/><rect x="68" y="6" width="24" height="24" rx="4" fill="#fff" stroke="#0a8f8a" stroke-width="1.5"/><rect x="65" y="28" width="30" height="8" rx="2" fill="#0a8f8a" opacity=".5"/></svg>
+        </div>
+        <span class="n"></span>
+        <h3>Press</h3>
+        <p>One press releases a metered puff of vaporised hydrogen peroxide into both chambers. A short contact time, then the gas is captured and broken down before the dome lifts. The status ring closes when the cycle is verified.</p>
+      </article>
+    </div>
+    <div class="cycle rv">
+      <span>Reusable body, refillable cartridge</span>
+      <span>Hydrogen peroxide breaks down to water and oxygen</span>
+      <span>No wipe, no sachet, nothing to throw away</span>
+    </div>
+  </div>
+</section>
+
+<!-- AI LAYER -->
+<section id="ai">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="eyebrow">The AI layer</span>
+      <h2>A wipe leaves nothing behind. A cycle leaves data.</h2>
+      <p class="lede" style="margin-top:20px">Sensors in the dome and the cartridge turn a disposable habit into a measured, logged, improving routine, shared with a companion app and, if the patient chooses, their care team.</p>
+    </div>
+    <div class="ai">
+      <div class="feats">
+        <div class="feat rv">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="4"/></svg></div>
+          <div><h3>Sensor-verified dosing</h3><p>Seal-pressure, concentration and contact-time sensors confirm every cycle actually reached the target dose. If the seal leaks or the cartridge runs low, the cycle fails safely and says why.</p></div>
+        </div>
+        <div class="feat rv">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></div>
+          <div><h3>Adaptive cycles</h3><p>Cycle length and dose adjust to the conditions the sensors read: ambient temperature and humidity, skin contact and the vial format docked, within validated limits.</p></div>
+        </div>
+        <div class="feat rv">
+          <div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="17" rx="2"/><path d="M8 2v4M16 2v4M4 10h16M9 15l2 2 4-4"/></svg></div>
+          <div><h3>Adherence and site-rotation log</h3><p>Every cycle is time-stamped and tagged with the body site. For someone injecting peptides at home, the app shows where the last doses went and suggests the next site, to reduce lumps, bruising and lipohypertrophy. Clinicians get a real adherence record instead of recall.</p></div>
+        </div>
+        <div class="feat rv">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M5 21c0-9 5-15 15-16-1 10-7 15-15 16z"/><path d="M5 21l7-7"/></svg></div>
+          <div><h3>Waste and carbon dashboard</h3><p>Counts the pads and sachets avoided and estimates the carbon saved, per patient, clinic or health system: a number procurement and sustainability teams can report.</p></div>
+        </div>
+      </div>
+
+      <figure class="dash rv" style="margin:0" aria-label="Example companion app dashboard">
+        <header><b>This month</b><span>Companion app · illustration</span></header>
+        <div class="kpis">
+          <div class="kpi"><span>Cycles</span><b>58</b></div>
+          <div class="kpi"><span>Verified</span><b class="acc">100%</b></div>
+          <div class="kpi"><span>Pads avoided</span><b>116</b></div>
+        </div>
+        <h4>Site rotation</h4>
+        <div class="sites">
+          <svg viewBox="0 0 120 150" aria-hidden="true">
+            <circle cx="60" cy="18" r="12" fill="#f6f9fa" stroke="#c4d3d7"/>
+            <path d="M38 36 h44 l8 50 h-14 l-2 56 h-14 v-40 h-0 v40 h-14 l-2-56 h-14z" fill="#f6f9fa" stroke="#c4d3d7"/>
+            <circle cx="50" cy="72" r="5" fill="#0a8f8a"/>
+            <circle cx="70" cy="72" r="5" fill="#0a8f8a" opacity=".35"/>
+            <circle cx="46" cy="108" r="5" fill="#0a8f8a" opacity=".35"/>
+            <circle cx="74" cy="108" r="5" fill="none" stroke="#0a8f8a" stroke-width="2"/>
+          </svg>
+          <ul>
+            <li><span>Abdomen, left</span><b>today</b></li>
+            <li><span>Abdomen, right</span><b>2 days</b></li>
+            <li><span>Thigh, left</span><b>4 days</b></li>
+            <li><span>Thigh, right</span><span class="due">next</span></li>
+          </ul>
+        </div>
+        <h4>Waste avoided, last 6 months</h4>
+        <div class="bars" aria-hidden="true">
+          <i style="height:42%"></i><i style="height:55%"></i><i style="height:61%"></i><i style="height:70%"></i><i style="height:82%"></i><i class="on" style="height:94%"></i>
+        </div>
+        <div class="foot"><span>Jul</span><span>Dec</span></div>
+        <figcaption class="mock">Illustrative figures for one daily self-injector.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- PRIOR ART -->
+<section id="prior-art" class="alt">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="eyebrow">Prior art</span>
+      <h2>Someone has thought about this before. It hasn't shipped.</h2>
+      <p class="lede" style="margin-top:20px">The closest prior art comes from the largest injection-device company in the world, which is a signal that the need is real.</p>
+    </div>
+    <div class="prior">
+      <div class="patent rv">
+        <span class="pn">US 12,263,256 B2 · Becton, Dickinson and Company</span>
+        <h3>Medical device to disinfect a skin surface</h3>
+        <dl>
+          <dt>Priority</dt><dd>February 2019 (provisional)</dd>
+          <dt>Granted</dt><dd>April 2025</dd>
+          <dt>Form</dt><dd>A cap for an injection pen or syringe</dd>
+        </dl>
+        <p>The claimed cap shines visible light from its outer surface to disinfect the skin, with a separate UV source inside the cap to disinfect the device itself. To our knowledge it has not reached the market as a product.</p>
+        <p style="margin-top:14px"><a href="https://patentsgazette.uspto.gov/week13/OG/html/1533-1/US12263256-20250401.html" target="_blank" rel="noopener">Read the patent gazette entry</a></p>
+      </div>
+      <div class="tablewrap rv">
+        <table>
+          <thead><tr><th scope="col"></th><th scope="col">BD light-based cap</th><th scope="col" class="us">PrepSphere</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Disinfecting agent</th><td>Visible light on skin; UV inside the cap</td><td class="us">Metered vaporised hydrogen peroxide</td></tr>
+            <tr><th scope="row">What it preps</th><td>The skin, plus the pen or syringe it caps</td><td class="us">The skin and the vial stopper, in one cycle</td></tr>
+            <tr><th scope="row">Form factor</th><td>Tied to one pen or syringe design</td><td class="us">Standalone sphere that works with standard vials</td></tr>
+            <tr><th scope="row">Contact with skin</th><td>Open-air exposure</td><td class="us">Sealed dome: defined chamber and contact time</td></tr>
+            <tr><th scope="row">Verification</th><td>User-operated switch</td><td class="us">Sensor-confirmed dose, logged per cycle</td></tr>
+            <tr><th scope="row">Data</th><td>None claimed</td><td class="us">Adherence, site rotation, waste and carbon</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="note rv">This is a concept-stage comparison, not a freedom-to-operate opinion. A full patent landscape across gas-phase skin antisepsis and vial-stopper disinfection caps is still to be done.</p>
+  </div>
+</section>
+
+<!-- OPEN QUESTIONS -->
+<section id="questions">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="eyebrow">Open research questions</span>
+      <h2>What has to be true for this to work.</h2>
+      <p class="lede" style="margin-top:20px">The concept rests on a few assumptions that need evidence before anything is built. These are the questions I'm working through.</p>
+    </div>
+    <div class="qs">
+      <details class="rv" open>
+        <summary><span class="k">01</span>Is vaporised hydrogen peroxide safe and effective on living skin?<span class="pl" aria-hidden="true"></span></summary>
+        <div class="a"><p>VHP is well established for sterilising rooms and devices, at concentrations that would irritate skin and airways. The core question is whether a low, sealed, short dose can match the log reduction of 70% isopropyl alcohol on skin flora without irritation, and whether another gas-phase agent is the better fit.</p><small>Antisepsis efficacy, dermal irritation and inhalation exposure</small></div>
+      </details>
+      <details class="rv">
+        <summary><span class="k">02</span>How fast can a cycle be?<span class="pl" aria-hidden="true"></span></summary>
+        <div class="a"><p>An alcohol wipe takes seconds. If a verified cycle, including gas capture before the dome lifts, takes much longer, people won't switch. What's the minimum contact time for the target kill rate?</p><small>Usability and kinetics</small></div>
+      </details>
+      <details class="rv">
+        <summary><span class="k">03</span>What's the regulatory path?<span class="pl" aria-hidden="true"></span></summary>
+        <div class="a"><p>A device that delivers a chemical antiseptic to skin may be regulated as a combination product, and a topical antiseptic falls under its own FDA rules. Which pathway applies, and what does that mean for cost and time to market?</p><small>FDA classification, 510(k) versus De Novo, antiseptic monograph</small></div>
+      </details>
+      <details class="rv">
+        <summary><span class="k">04</span>Does the life-cycle maths actually favour it?<span class="pl" aria-hidden="true"></span></summary>
+        <div class="a"><p>A reusable device with electronics, sensors and cartridges carries its own footprint. How many cycles does it take to beat the pads and sachets it replaces, and how should cartridges be recovered?</p><small>Life-cycle assessment and break-even</small></div>
+      </details>
+      <details class="rv">
+        <summary><span class="k">05</span>Who pays, and who buys first?<span class="pl" aria-hidden="true"></span></summary>
+        <div class="a"><p>Pads are almost free, so the case can't rest on unit cost. The working bet is at-home peptide users, reached through telehealth GLP-1 programmes and compounding pharmacies that already ship vials. Will they pay for the rotation log and convenience, or does the device need to be bundled? And is the clinic, with its own waste and audit needs, the better first customer?</p><small>Beachhead market: at-home direct-to-consumer versus clinic, bundling and willingness to pay</small></div>
+      </details>
+      <details class="rv">
+        <summary><span class="k">06</span>How is adherence data protected?<span class="pl" aria-hidden="true"></span></summary>
+        <div class="a"><p>Injection logs are health data. Who owns them, where are they stored, and how does sharing with a care team or a drug maker stay opt-in and compliant?</p><small>HIPAA, GDPR and consent design</small></div>
+      </details>
+      <details class="rv">
+        <summary><span class="k">07</span>Will one dome seal across bodies and sites?<span class="pl" aria-hidden="true"></span></summary>
+        <div class="a"><p>Abdomen, thigh and upper arm differ in curvature, hair and body fat. One dome, swappable domes, or an adaptive skirt?</p><small>Human factors and anthropometrics</small></div>
+      </details>
+      <details class="rv">
+        <summary><span class="k">08</span>Is the vial stopper chamber compatible with every format?<span class="pl" aria-hidden="true"></span></summary>
+        <div class="a"><p>Vials vary in neck size, and many patients now use pens or prefilled syringes that never touch a stopper. Does the second chamber need adapters, and is a pen-needle variant the bigger market?</p><small>Product scope</small></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="closer alt">
+  <div class="wrap rv">
+    <span class="eyebrow">Where it stands</span>
+    <h2>A concept looking for the right lab, clinic and co-founder.</h2>
+    <p class="lede">PrepSphere is at the research stage. If you work on peptide therapeutics, GLP-1 telehealth, antisepsis, injection devices, medical-device regulation or healthcare sustainability, I'd like to hear what I'm missing.</p>
+    <div class="ctas">
+      <a class="btn primary" href="#questions">Review the open questions</a>
+      <a class="btn ghost" href="#top">Back to top</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>PrepSphere · a concept by Sawyer · 2026</span>
+    <span>A concept for discussion. Not a medical device, and not evaluated by the FDA or any regulator.</span>
+  </div>
+</footer>
+
+</div>
+
+<script>
+(() => {
+  const root = document.querySelector('.ps');
+  // reveal on scroll
+  const els = root.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    els.forEach(el => io.observe(el));
+  } else els.forEach(el => el.classList.add('in'));
+  // highlight current section in the bar
+  const links = [...root.querySelectorAll('.bar nav a')];
+  const secs = links.map(a => root.querySelector(a.getAttribute('href')));
+  const onScroll = () => {
+    const y = scrollY + 120; let cur = -1;
+    secs.forEach((s, i) => { if (s && s.offsetTop <= y) cur = i; });
+    links.forEach((a, i) => a.classList.toggle('on', i === cur));
+  };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+})();
+</script>
+</body>
+</html>
