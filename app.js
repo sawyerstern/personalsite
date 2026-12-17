@@ -443,7 +443,7 @@ function renderNode(n) {
     ? `<div class="media">${n.media.map(m => `<figure><img src="${esc(m.src)}" alt="${esc(m.caption)}" loading="lazy"><figcaption>${esc(m.caption)}</figcaption></figure>`).join('')}</div>`
     : `<div class="media"><div class="ph">Photo, figure or document</div><div class="ph">Add media in archive.js</div></div>`;
   pbody.innerHTML = `<button class="back" data-region="${esc(r.id)}">Back to ${esc(r.name)}</button>
-    <div class="sys">${sysDot(r.system)}${esc(r.name)} · ${kindLine(n)}</div><h2 class="${n.title.length > 22 ? 'long' : ''}">${esc(n.title)}</h2><p class="lede">${esc(n.summary)}</p>
+    <div class="sys">${sysDot(r.system)}${esc(r.name)} · ${kindLine(n)}</div><h2 class="${n.title.length > 22 || n.title.split(' ').some(w => w.length > 9) ? 'long' : ''}">${esc(n.title)}</h2><p class="lede">${esc(n.summary)}</p>
     <div class="body">${(n.body || '').split(/\n\s*\n/).filter(Boolean).map(p => `<p>${esc(p)}</p>`).join('')}</div>
     ${media}
     ${n.url ? `<p><a href="${esc(n.url)}" target="_blank" rel="noopener">Open link</a></p>` : ''}
