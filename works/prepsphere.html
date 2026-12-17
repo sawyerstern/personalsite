@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PrepSphere: a reusable, zero-waste injection prep device</title>
-<meta name="description" content="PrepSphere is a concept for a reusable, palm-sized sphere that replaces single-use alcohol prep pads, prepping the injection site and the vial stopper in one metered cycle.">
+<meta name="description" content="PrepSphere is a concept, built for at-home peptide injections, for a reusable, palm-sized sphere that replaces single-use alcohol prep pads, prepping the injection site and the vial stopper in one metered cycle.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
@@ -90,6 +90,19 @@ html,body{margin:0;background:#fff}
 .ps .anatomy h3{font-size:17px;margin-bottom:8px}
 .ps .anatomy p{font-size:15px;margin:0}
 .ps .note{font-size:13px;color:var(--mute);margin-top:32px;max-width:760px}
+
+
+/* who */
+.ps .who{display:grid;grid-template-columns:1.2fr 1fr;gap:24px}
+.ps .who article{border:1px solid var(--line);border-radius:var(--radius);padding:32px;background:#fff}
+.ps .who article.primary{border-color:var(--accent);box-shadow:0 24px 60px -36px rgba(10,143,138,.45)}
+.ps .who .pill{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);background:var(--bg-alt);border-radius:99px;padding:5px 12px;margin-bottom:18px}
+.ps .who .primary .pill{color:#fff;background:var(--accent)}
+.ps .who h3{font-size:24px;margin-bottom:12px}
+.ps .who p{font-size:15px}
+.ps .who ul{list-style:none;margin:20px 0 0;padding:0;font-size:15px}
+.ps .who li{padding:10px 0 10px 28px;border-top:1px solid var(--line);position:relative;color:var(--ink)}
+.ps .who li::before{content:"";position:absolute;left:4px;top:17px;width:10px;height:6px;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg)}
 
 /* steps */
 .ps .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;counter-reset:s}
@@ -183,7 +196,7 @@ html,body{margin:0;background:#fff}
 @media (max-width:960px){
   .ps .hero .wrap,.ps .ai,.ps .prior{grid-template-columns:1fr;gap:40px}
   .ps .device{max-width:360px;order:-1}
-  .ps .steps{grid-template-columns:1fr}
+  .ps .steps,.ps .who{grid-template-columns:1fr}
   .ps .dash{position:static}
   .ps .qs{grid-template-columns:1fr}
   .ps .qs details:nth-last-child(2){border-bottom:0}
@@ -213,6 +226,7 @@ html,body{margin:0;background:#fff}
     <a class="brand" href="#top"><i aria-hidden="true"></i>PrepSphere</a>
     <nav aria-label="Sections">
       <a href="#problem">Problem</a>
+      <a href="#who">Who it's for</a>
       <a href="#how">How it works</a>
       <a href="#ai">AI layer</a>
       <a href="#prior-art">Prior art</a>
@@ -227,9 +241,9 @@ html,body{margin:0;background:#fff}
 <section class="hero">
   <div class="wrap">
     <div>
-      <span class="tag"><b>Concept</b> · Medical device · Health tech</span>
+      <span class="tag"><b>Concept</b> · At-home peptide injections · Health tech</span>
       <h1>One press. Site and vial prepped. <em>Zero wipes.</em></h1>
-      <p class="lede">PrepSphere is a reusable, palm-sized sphere that replaces single-use alcohol prep pads. A soft dome seals against the skin, the vial docks on top, and one metered puff of disinfectant preps both in a single cycle.</p>
+      <p class="lede">Built for the peptide boom: millions of people now inject GLP-1s and other peptides at home, often from multi-dose vials. PrepSphere is a reusable, palm-sized sphere that replaces their single-use alcohol prep pads. A soft dome seals against the skin, the vial docks on top, and one metered puff of disinfectant preps both in a single cycle.</p>
       <div class="ctas">
         <a class="btn primary" href="#how">See how it works</a>
         <a class="btn ghost" href="#questions">Open questions</a>
@@ -300,7 +314,7 @@ html,body{margin:0;background:#fff}
     <div class="head rv">
       <span class="eyebrow">The problem</span>
       <h2>The smallest item in the injection kit has the biggest waste footprint.</h2>
-      <p class="lede" style="margin-top:20px">Almost every injection starts with the same ritual: tear a foil sachet, wipe the vial stopper, tear another, wipe the skin, throw both away. Repeated across insulin, GLP-1s, biologics, fertility drugs and vaccines, that ritual adds up.</p>
+      <p class="lede" style="margin-top:20px">Almost every injection starts with the same ritual: tear a foil sachet, wipe the vial stopper, tear another, wipe the skin, throw both away. Peptide therapies have moved that ritual out of the clinic and onto kitchen tables, daily or weekly, with no one checking technique and no record of where the last dose went.</p>
     </div>
     <div class="stats">
       <div class="stat rv"><b>10B+<small>/yr</small></b><p>Single-use alcohol prep pads thrown away worldwide each year: tens of billions, by order-of-magnitude estimate from global injection volumes.</p></div>
@@ -310,14 +324,46 @@ html,body{margin:0;background:#fff}
     <div class="anatomy">
       <div class="rv"><h3>Non-recyclable packaging</h3><p>Every pad comes in its own laminated foil pouch. The layers can't be separated, so the pouch goes to landfill or incineration.</p></div>
       <div class="rv"><h3>Inconsistent technique</h3><p>How long and how hard someone wipes, and whether they wait for the alcohol to dry, varies from person to person and from day to day.</p></div>
-      <div class="rv"><h3>Nothing is recorded</h3><p>A wipe leaves no data. There's no record of which site was used, when, or whether prep happened at all.</p></div>
+      <div class="rv"><h3>Nothing is recorded</h3><p>A wipe leaves no data. At home, there's no record of which site was used, when, or whether prep happened at all, so sites get reused and doses get missed.</p></div>
     </div>
     <p class="note">Volume figures are working estimates for this concept, not audited market data. Sizing the real number by therapy area is one of the open research questions below.</p>
   </div>
 </section>
 
+<!-- WHO IT'S FOR -->
+<section id="who">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="eyebrow">Who it's for</span>
+      <h2>Made for the kitchen table first. Ready for the clinic too.</h2>
+    </div>
+    <div class="who">
+      <article class="rv primary">
+        <span class="pill">Primary market</span>
+        <h3>At-home peptide self-injectors</h3>
+        <p>GLP-1s for weight and metabolic health, and a fast-growing range of other peptide therapies, are increasingly prescribed through telehealth and injected at home, many from multi-dose vials. That means a stopper and a skin site to prep for every dose, and injection sites to rotate week after week with nobody keeping track.</p>
+        <ul>
+          <li>Preps vial and skin in one press, with consistent technique every time</li>
+          <li>Logs each injection site and suggests the next one</li>
+          <li>Shares an adherence record with the prescriber, if the patient opts in</li>
+        </ul>
+      </article>
+      <article class="rv">
+        <span class="pill">Second market</span>
+        <h3>Clinics and infusion centres</h3>
+        <p>Weight-loss clinics, med spas, fertility practices and vaccination sites give many injections a day. For them PrepSphere is about throughput, consistency and waste.</p>
+        <ul>
+          <li>Standardised, verified prep across staff</li>
+          <li>A cycle log for audit and quality reviews</li>
+          <li>Waste and carbon numbers for sustainability reporting</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
 <!-- HOW IT WORKS -->
-<section id="how">
+<section id="how" class="alt">
   <div class="wrap">
     <div class="head rv">
       <span class="eyebrow">How it works</span>
@@ -358,7 +404,7 @@ html,body{margin:0;background:#fff}
 </section>
 
 <!-- AI LAYER -->
-<section id="ai" class="alt">
+<section id="ai">
   <div class="wrap">
     <div class="head rv">
       <span class="eyebrow">The AI layer</span>
@@ -377,7 +423,7 @@ html,body{margin:0;background:#fff}
         </div>
         <div class="feat rv">
           <div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="17" rx="2"/><path d="M8 2v4M16 2v4M4 10h16M9 15l2 2 4-4"/></svg></div>
-          <div><h3>Adherence and site-rotation log</h3><p>Every cycle is time-stamped and tagged with the body site. The app nudges rotation to reduce lipohypertrophy and gives clinicians a real adherence record instead of recall.</p></div>
+          <div><h3>Adherence and site-rotation log</h3><p>Every cycle is time-stamped and tagged with the body site. For someone injecting peptides at home, the app shows where the last doses went and suggests the next site, to reduce lumps, bruising and lipohypertrophy. Clinicians get a real adherence record instead of recall.</p></div>
         </div>
         <div class="feat rv">
           <div class="ic"><svg viewBox="0 0 24 24"><path d="M5 21c0-9 5-15 15-16-1 10-7 15-15 16z"/><path d="M5 21l7-7"/></svg></div>
@@ -421,7 +467,7 @@ html,body{margin:0;background:#fff}
 </section>
 
 <!-- PRIOR ART -->
-<section id="prior-art">
+<section id="prior-art" class="alt">
   <div class="wrap">
     <div class="head rv">
       <span class="eyebrow">Prior art</span>
@@ -459,7 +505,7 @@ html,body{margin:0;background:#fff}
 </section>
 
 <!-- OPEN QUESTIONS -->
-<section id="questions" class="alt">
+<section id="questions">
   <div class="wrap">
     <div class="head rv">
       <span class="eyebrow">Open research questions</span>
@@ -485,7 +531,7 @@ html,body{margin:0;background:#fff}
       </details>
       <details class="rv">
         <summary><span class="k">05</span>Who pays, and who buys first?<span class="pl" aria-hidden="true"></span></summary>
-        <div class="a"><p>Pads are almost free, so the case can't rest on unit cost. Is the first buyer a patient on daily injections, a fertility clinic, a GLP-1 programme, a pharma company wanting adherence data, or a hospital with a sustainability target?</p><small>Beachhead market, reimbursement and willingness to pay</small></div>
+        <div class="a"><p>Pads are almost free, so the case can't rest on unit cost. The working bet is at-home peptide users, reached through telehealth GLP-1 programmes and compounding pharmacies that already ship vials. Will they pay for the rotation log and convenience, or does the device need to be bundled? And is the clinic, with its own waste and audit needs, the better first customer?</p><small>Beachhead market: at-home direct-to-consumer versus clinic, bundling and willingness to pay</small></div>
       </details>
       <details class="rv">
         <summary><span class="k">06</span>How is adherence data protected?<span class="pl" aria-hidden="true"></span></summary>
@@ -503,11 +549,11 @@ html,body{margin:0;background:#fff}
   </div>
 </section>
 
-<section class="closer">
+<section class="closer alt">
   <div class="wrap rv">
     <span class="eyebrow">Where it stands</span>
     <h2>A concept looking for the right lab, clinic and co-founder.</h2>
-    <p class="lede">PrepSphere is at the research stage. If you work on antisepsis, injection devices, medical-device regulation or healthcare sustainability, I'd like to hear what I'm missing.</p>
+    <p class="lede">PrepSphere is at the research stage. If you work on peptide therapeutics, GLP-1 telehealth, antisepsis, injection devices, medical-device regulation or healthcare sustainability, I'd like to hear what I'm missing.</p>
     <div class="ctas">
       <a class="btn primary" href="#questions">Review the open questions</a>
       <a class="btn ghost" href="#top">Back to top</a>
