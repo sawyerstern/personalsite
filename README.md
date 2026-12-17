@@ -5,7 +5,9 @@ An interactive, 3D exploration of a person. A translucent, glowing human body is
 ## Files
 
 - `index.html`: page shell, styles and UI.
-- `app.js`: the 3D scene (Three.js 0.160 from a CDN, no build step), camera moves, hotspots, pathways and routing.
+- `app.js`: the 3D scene (Three.js 0.160 from a CDN, no build step), camera moves (GSAP), panel and index scrolling (Lenis), hotspots, pathways and routing.
+- `works/`: standalone project pages that open full screen from a node's `embed` field.
+- `works/motion.js`: shared motion layer for those pages. Lenis smooth scrolling plus GSAP ScrollTrigger effects (reading-progress line, parallax, heading settle). Add it to a new page with the four script tags listed at the top of the file.
 - `archive.js`: **all the content**. Regions (places on the body) and nodes (things inside them, with links between them). Edit this file to fill the body with your own work.
 
 ## Run locally

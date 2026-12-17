@@ -8,6 +8,8 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { MeshSurfaceSampler } from 'three/addons/math/MeshSurfaceSampler.js';
+import { gsap } from 'gsap';
+import Lenis from 'lenis';
 
 {
 const A = window.ARCHIVE;
@@ -385,12 +387,18 @@ const sigPts = (() => {
 
 // ---------- camera moves ----------
 const HOME = { pos: V(0, 1.15, 3.3), tgt: V(0, .95, 0) };
+// GSAP drives every flight: the camera body and the point it looks at move on
+// slightly different curves, so the shot swings in rather than sliding.
 let fly = null;
-const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 function flyTo(pos, tgt, dur = 1.7) {
-  fly = { p0: camera.position.clone(), t0: controls.target.clone(), p1: pos, t1: tgt, s: performance.now(), d: (reduced ? .3 : dur) * 1000 };
+  if (fly) fly.kill();
   controls.enabled = false;
+  const d = reduced ? .3 : dur;
+  fly = gsap.timeline({ onComplete: () => { fly = null; controls.enabled = introDone; } })
+    .to(camera.position, { x: pos.x, y: pos.y, z: pos.z, duration: d, ease: 'power3.inOut' }, 0)
+    .to(controls.target, { x: tgt.x, y: tgt.y, z: tgt.z, duration: d * .9, ease: 'power2.inOut' }, 0);
 }
+function stopFly() { if (fly) { fly.kill(); fly = null; controls.enabled = true; } }
 function regionView(r) {
   const t = V(...r.at); const d = V(...(r.view || [0, 0, 1])).normalize().multiplyScalar(r.dist || .7);
   return { pos: t.clone().add(d), tgt: t };
@@ -466,7 +474,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape') { if (viewer.classLis
 
 // index
 $('#indexGrid').innerHTML = A.REGIONS.map(r => `<div><h4 style="color:${esc(SYS[r.system]?.color)}">${sysDot(r.system)}<button data-region="${esc(r.id)}" style="font-weight:600">${esc(r.name)}</button></h4><ul>${A.NODES.filter(n => n.region === r.id).map(n => `<li><button data-node="${esc(n.id)}">${esc(n.title)}</button></li>`).join('')}</ul></div>`).join('');
-$('#indexBtn').onclick = () => $('#index').classList.add('open');
+$('#indexBtn').onclick = () => { $('#index').classList.add('open'); revealIndex(); };
 $('#indexClose').onclick = () => $('#index').classList.remove('open');
 $('#indexGrid').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $('#index').classList.remove('open'); if (!introDone) begin(); nav(b.dataset.node || b.dataset.region); });
 
@@ -495,7 +503,8 @@ function route() {
   focusRegion = r.id; focusSys = r.system;
   for (const x of $('#systems').children) x.classList.toggle('on', x.dataset.s === r.system);
   if (n) renderNode(n); else renderRegion(r);
-  panel.classList.add('open'); panel.scrollTop = 0;
+  panel.classList.add('open'); panel.scrollTop = 0; scrollers.panel?.resize(); scrollers.panel?.scrollTo(0, { immediate: true, force: true });
+  revealPanel();
   if (changed || !fly) { const v = regionView(r); flyTo(v.pos, v.tgt); }
   // faint arcs to everywhere this place connects
   const tgts = new Set(); for (const x of (n ? [n] : A.NODES.filter(m => m.region === r.id))) for (const l of LINKS[x.id] || []) if (NODE[l].region !== r.id) tgts.add(NODE[l].region);
@@ -510,7 +519,7 @@ const ray = new THREE.Raycaster(), mouse = new THREE.Vector2(); let hovered = nu
 function touch() { lastTouch = performance.now(); controls.autoRotate = false; $('#hint').style.opacity = 0; }
 canvas.addEventListener('pointermove', e => { mouse.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); mouse.inside = true; mouse.cx = e.clientX; mouse.cy = e.clientY; });
 canvas.addEventListener('pointerleave', () => { mouse.inside = false; });
-canvas.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; touch(); if (fly) { fly = null; controls.enabled = true; } });
+canvas.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; touch(); stopFly(); });
 canvas.addEventListener('pointerup', e => {
   if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return;
   mouse.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
@@ -535,11 +544,6 @@ const tmp = V(0, 0, 0);
 function frame() {
   const dt = Math.min(clock.getDelta(), .05); const t = U.time.value += dt;
   // camera
-  if (fly) {
-    const k = Math.min(1, (performance.now() - fly.s) / fly.d), e = ease(k);
-    camera.position.lerpVectors(fly.p0, fly.p1, e); controls.target.lerpVectors(fly.t0, fly.t1, e);
-    if (k >= 1) { fly = null; controls.enabled = introDone; }
-  }
   if (!controls.autoRotate && introDone && !focusRegion && performance.now() - lastTouch > 20000 && !reduced) controls.autoRotate = true;
   controls.update();
   // panel offset
@@ -576,13 +580,38 @@ function frame() {
   }
   for (const a of arcs) if (a.faint) a.mesh.material.uniforms.uOpacity.value = .3;
   composer.render();
-  requestAnimationFrame(frame);
+}
+
+// ---------- motion: GSAP reveals, Lenis scrolling inside the panel and index ----------
+const scrollers = {};
+if (!reduced) {
+  // content is what Lenis measures, so the panel uses its inner body, which changes height
+  for (const [k, el, inner] of [['panel', panel, pbody], ['index', $('#index'), $('#indexGrid')]]) {
+    scrollers[k] = new Lenis({ wrapper: el, content: inner, lerp: .1, autoRaf: false });
+  }
+  gsap.ticker.add(t => { for (const l of Object.values(scrollers)) l.raf(t * 1000); });
+  // the title card assembles itself while the body grows behind it
+  gsap.from('#intro h1, #intro p, #begin', { y: 26, opacity: 0, duration: 1.2, stagger: .14, ease: 'expo.out', delay: .15, clearProps: 'transform,opacity' });
+}
+function revealPanel() {
+  if (reduced) return;
+  gsap.killTweensOf(pbody.children);
+  gsap.from(pbody.children, { y: 18, opacity: 0, duration: .7, stagger: .045, ease: 'power3.out', delay: .12, clearProps: 'transform,opacity' });
+}
+function revealIndex() {
+  if (reduced) return;
+  scrollers.index?.resize(); scrollers.index?.scrollTo(0, { immediate: true, force: true });
+  gsap.from('#index h2, #index > p, #indexGrid > div', { y: 22, opacity: 0, duration: .6, stagger: .035, ease: 'power3.out', clearProps: 'transform,opacity' });
+}
+function revealChrome() {
+  if (reduced) return;
+  gsap.from('#brand, #topbar .pill, #systems button', { y: -10, opacity: 0, duration: .8, stagger: .03, ease: 'power2.out', delay: .9, clearProps: 'transform,opacity' });
 }
 
 // ---------- start ----------
 function begin() {
   if (introDone) return;
-  introDone = true; $('#intro').classList.add('gone');
+  introDone = true; $('#intro').classList.add('gone'); revealChrome();
   camera.position.set(0, 3.2, 7.5); controls.target.copy(HOME.tgt);
   const id = decodeURIComponent(location.hash.slice(1));
   if (NODE[id] || REG[id]) { flyTo(HOME.pos.clone(), HOME.tgt.clone(), 1.2); setTimeout(route, reduced ? 0 : 900); }
@@ -592,5 +621,6 @@ function begin() {
 $('#begin').onclick = begin;
 $('#begin').disabled = false; $('#begin').textContent = 'Enter the body'; $('#status').textContent = '';
 window.__archive = { scene, camera, nav, begin };
-requestAnimationFrame(frame);
+// one clock for everything: GSAP updates its tweens, then the scene renders
+gsap.ticker.add(frame);
 }
